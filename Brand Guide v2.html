@@ -1,0 +1,1494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GrubShelf — Brand Guide v2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&family=Patrick+Hand&display=swap" rel="stylesheet">
+<template id="__bundler_thumbnail" data-bg-color="#04342c">
+  <svg viewBox="0 0 1200 800" xmlns="http://www.w3.org/2000/svg">
+    <rect width="1200" height="800" fill="#04342c"/>
+    <rect x="420" y="280" width="360" height="240" rx="36" fill="#1d9e75"/>
+    <text x="600" y="468" text-anchor="middle" font-family="Outfit, sans-serif" font-weight="800" font-size="220" fill="#04342c">G</text>
+    <circle cx="900" cy="220" r="36" fill="#e8a020"/>
+  </svg>
+</template>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --teal-deep: #04342c;
+    --teal-deeper: #021f1a;
+    --teal-mid: #0f6e56;
+    --green: #1d9e75;
+    --mint: #e1f5ee;
+    --cream: #faeeda;
+    --cream-warm: #f7e6c6;
+    --amber: #e8a020;
+    --amber-deep: #ba7517;
+    --amber-text: #412402;
+    --bg: #faeeda;
+    --paper: #fff8eb;
+    --ink: #1a1a18;
+    --ink-2: #5f5e5a;
+    --ink-3: #888780;
+    --rule: #e8d8b8;
+    --rule-2: #d3c5a3;
+    --danger: #a32d2d;
+  }
+
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Outfit', system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+  ::selection { background: var(--amber); color: var(--amber-text); }
+
+  /* Type scale */
+  .mono { font-family: 'IBM Plex Mono', monospace; }
+  .hand { font-family: 'Patrick Hand', cursive; }
+  .display { font-family: 'Outfit', sans-serif; font-weight: 700; letter-spacing: -0.03em; line-height: 1.02; }
+
+  /* Layout */
+  .wrap { max-width: 1240px; margin: 0 auto; padding: 0 32px; }
+  .wrap-narrow { max-width: 920px; margin: 0 auto; padding: 0 32px; }
+
+  /* Eyebrow */
+  .eyebrow {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--amber-deep);
+    font-weight: 600;
+  }
+
+  /* ======================== HERO ======================== */
+  .hero {
+    position: relative;
+    background: var(--teal-deep);
+    color: var(--mint);
+    padding: 88px 32px 120px;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background:
+      radial-gradient(120% 80% at 100% 0%, rgba(232,160,32,0.18), transparent 55%),
+      radial-gradient(80% 60% at 0% 100%, rgba(29,158,117,0.18), transparent 50%);
+  }
+  .hero::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    opacity: 0.18; mix-blend-mode: soft-light;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  .hero-inner { position: relative; max-width: 1100px; margin: 0 auto; }
+  .hero-top {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 80px;
+  }
+  .hero-mark {
+    display: flex; align-items: center; gap: 12px;
+  }
+  .hero-mark-icon {
+    width: 40px; height: 40px; border-radius: 10px;
+    background: var(--green);
+    color: var(--teal-deep);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Outfit', sans-serif; font-weight: 800; font-size: 22px;
+  }
+  .hero-mark-text {
+    font-family: 'Outfit', sans-serif; font-weight: 700; font-size: 18px; letter-spacing: -0.01em;
+  }
+  .hero-version {
+    font-family: 'IBM Plex Mono', monospace; font-size: 11px;
+    color: rgba(225, 245, 238, 0.5); letter-spacing: 0.18em; text-transform: uppercase;
+  }
+
+  .hero h1 {
+    font-family: 'Outfit', sans-serif;
+    font-size: clamp(2.5rem, 7vw, 5.25rem);
+    font-weight: 700;
+    line-height: 1.0;
+    letter-spacing: -0.035em;
+    max-width: 980px;
+  }
+  .hero h1 .accent { color: var(--amber); }
+  .hero h1 .dim { color: rgba(225, 245, 238, 0.55); }
+
+  .hero-tagline {
+    margin-top: 32px;
+    max-width: 560px;
+    font-size: 17px; line-height: 1.6;
+    color: rgba(225, 245, 238, 0.7);
+  }
+
+  .hero-meta {
+    display: flex; gap: 24px; margin-top: 56px; flex-wrap: wrap;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase;
+    color: rgba(225, 245, 238, 0.45);
+  }
+  .hero-meta span { display: flex; align-items: center; gap: 10px; }
+  .hero-meta b { color: var(--amber); font-weight: 600; }
+
+  /* TOC strip */
+  .toc {
+    position: sticky; top: 0; z-index: 40;
+    background: rgba(4, 52, 44, 0.85);
+    backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(225,245,238,0.08);
+    color: var(--mint);
+  }
+  .toc-inner {
+    max-width: 1240px; margin: 0 auto; padding: 14px 32px;
+    display: flex; gap: 8px; align-items: center; overflow-x: auto;
+  }
+  .toc-num {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px; letter-spacing: 0.2em; color: rgba(225,245,238,0.4);
+    margin-right: 12px; flex-shrink: 0;
+  }
+  .toc a {
+    color: rgba(225,245,238,0.55); text-decoration: none;
+    font-size: 13px; font-weight: 500;
+    padding: 6px 14px; border-radius: 999px;
+    white-space: nowrap; transition: all 0.2s;
+  }
+  .toc a:hover { color: var(--mint); background: rgba(225,245,238,0.06); }
+
+  /* ======================== SECTIONS ======================== */
+  section {
+    padding: 120px 32px;
+    position: relative;
+  }
+  section + section { border-top: 1px solid var(--rule); }
+
+  .section-cream { background: var(--bg); color: var(--ink); }
+  .section-paper { background: var(--paper); color: var(--ink); }
+  .section-dark { background: var(--teal-deep); color: var(--mint); }
+  .section-dark + section { border-top-color: rgba(225,245,238,0.08); }
+
+  .section-head {
+    display: grid; grid-template-columns: 200px 1fr; gap: 48px;
+    margin-bottom: 80px;
+    max-width: 1240px; margin-left: auto; margin-right: auto;
+  }
+  .section-head .num {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 13px; letter-spacing: 0.25em; color: var(--amber-deep);
+    padding-top: 8px;
+  }
+  .section-head h2 {
+    font-family: 'Outfit', sans-serif;
+    font-size: clamp(2.25rem, 4.5vw, 3.5rem);
+    font-weight: 700; line-height: 1.05; letter-spacing: -0.025em;
+    color: inherit;
+  }
+  .section-dark .section-head .num { color: var(--amber); }
+  .section-head .lede {
+    margin-top: 20px; font-size: 18px; line-height: 1.65;
+    color: var(--ink-2); max-width: 640px;
+  }
+  .section-dark .section-head .lede { color: rgba(225,245,238,0.6); }
+
+  /* ======================== COLOR ======================== */
+  .palette-hero {
+    max-width: 1240px; margin: 0 auto;
+    display: grid; grid-template-columns: 1.6fr 1fr 1fr; gap: 16px;
+    margin-bottom: 56px;
+  }
+  .palette-hero .ph-tile {
+    height: 320px; border-radius: 18px; padding: 24px;
+    display: flex; flex-direction: column; justify-content: space-between;
+    position: relative; overflow: hidden;
+  }
+  .ph-primary { background: var(--teal-deep); color: var(--mint); }
+  .ph-amber { background: var(--amber); color: var(--amber-text); }
+  .ph-cream { background: var(--cream); color: var(--teal-deep); border: 1px solid var(--rule); }
+  .ph-tile .ph-name {
+    font-family: 'Outfit', sans-serif; font-weight: 700; font-size: 22px; letter-spacing: -0.01em;
+  }
+  .ph-tile .ph-role {
+    font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase;
+    opacity: 0.6; margin-top: 4px;
+  }
+  .ph-tile .ph-hex {
+    font-family: 'IBM Plex Mono', monospace; font-size: 13px;
+  }
+  .ph-tile .ph-meta {
+    display: flex; justify-content: space-between; align-items: flex-end;
+    font-family: 'IBM Plex Mono', monospace; font-size: 11px;
+    opacity: 0.7;
+  }
+  .ph-primary .ph-meta { color: rgba(225,245,238,0.6); }
+
+  .palette-grid {
+    max-width: 1240px; margin: 0 auto;
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 12px;
+  }
+  .swatch {
+    border-radius: 12px; overflow: hidden;
+    background: #fff; border: 1px solid var(--rule);
+  }
+  .swatch-color { height: 96px; }
+  .swatch-info { padding: 14px 16px; }
+  .swatch-name {
+    font-family: 'Outfit', sans-serif; font-weight: 600; font-size: 13px; color: var(--ink);
+  }
+  .swatch-hex {
+    font-family: 'IBM Plex Mono', monospace; font-size: 11px;
+    color: var(--ink-3); margin-top: 4px; letter-spacing: 0.05em;
+  }
+
+  /* CTA hierarchy callout */
+  .cta-rule {
+    max-width: 1240px; margin: 80px auto 0;
+    background: var(--paper); border: 1px solid var(--rule);
+    border-radius: 18px; padding: 40px;
+    display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 32px;
+    align-items: start;
+  }
+  .cta-rule h3 {
+    grid-column: 1 / -1;
+    font-family: 'Outfit', sans-serif; font-weight: 700; font-size: 24px;
+    letter-spacing: -0.02em; margin-bottom: 8px;
+  }
+  .cta-rule .lede {
+    grid-column: 1 / -1;
+    color: var(--ink-2); font-size: 15px; max-width: 640px; margin-bottom: 16px;
+  }
+  .cta-card { display: flex; flex-direction: column; gap: 12px; }
+  .cta-card .cta-rank {
+    font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.2em;
+    text-transform: uppercase; color: var(--ink-3);
+  }
+  .cta-card .cta-when { font-size: 13px; color: var(--ink-2); line-height: 1.55; }
+  .cta-card button {
+    cursor: pointer; border: none; font-family: 'Outfit', sans-serif;
+    font-weight: 700; font-size: 14px; padding: 14px 24px; border-radius: 12px;
+    transition: transform 0.15s ease;
+  }
+  .cta-card button:hover { transform: translateY(-1px); }
+  .btn-amber { background: var(--amber); color: var(--amber-text); }
+  .btn-teal { background: var(--teal-deep); color: var(--mint); }
+  .btn-ghost { background: transparent; color: var(--teal-deep); border: 2px solid var(--teal-deep) !important; }
+
+  /* ======================== TYPE ======================== */
+  .type-stage {
+    background: var(--paper); border: 1px solid var(--rule);
+    border-radius: 18px; padding: 48px;
+    max-width: 1240px; margin: 0 auto 16px;
+  }
+  .type-stage .type-meta {
+    display: flex; gap: 16px; align-items: center; margin-bottom: 24px;
+    font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.18em;
+    text-transform: uppercase; color: var(--ink-3);
+  }
+  .type-stage .type-meta b { color: var(--amber-deep); font-weight: 600; }
+  .type-display { font-family: 'Outfit', sans-serif; font-weight: 700; font-size: clamp(2.5rem, 5vw, 4rem); line-height: 1.05; letter-spacing: -0.03em; color: var(--teal-deep); }
+  .type-display .dim { color: var(--ink-2); }
+  .type-body { font-family: 'Outfit', sans-serif; font-weight: 400; font-size: 18px; line-height: 1.7; color: var(--ink-2); max-width: 640px; }
+  .type-mono-sample { font-family: 'IBM Plex Mono', monospace; font-size: 14px; color: var(--ink); }
+  .type-hand-sample { font-family: 'Patrick Hand', cursive; font-size: 30px; color: var(--ink); line-height: 1.5; }
+
+  .type-grid {
+    max-width: 1240px; margin: 24px auto 0;
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px;
+  }
+  .type-grid .weight {
+    background: #fff; border: 1px solid var(--rule); border-radius: 12px;
+    padding: 18px 20px;
+  }
+  .type-grid .weight .num {
+    font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: var(--ink-3);
+    letter-spacing: 0.18em; text-transform: uppercase;
+  }
+  .type-grid .weight .sample {
+    font-family: 'Outfit', sans-serif; font-size: 22px; margin-top: 8px;
+  }
+
+  .stack-decision {
+    max-width: 1240px; margin: 56px auto 0;
+    display: grid; grid-template-columns: 2fr 3fr; gap: 32px; align-items: start;
+  }
+  .stack-decision h3 { font-family: 'Outfit', sans-serif; font-weight: 700; font-size: 24px; letter-spacing: -0.02em; margin-bottom: 12px; }
+  .stack-decision p { font-size: 15px; color: var(--ink-2); line-height: 1.65; }
+  .stack-table {
+    background: var(--paper); border: 1px solid var(--rule); border-radius: 14px; overflow: hidden;
+  }
+  .stack-table .row {
+    display: grid; grid-template-columns: 160px 1fr 1fr; padding: 18px 24px;
+    border-bottom: 1px solid var(--rule); align-items: center;
+    font-size: 14px;
+  }
+  .stack-table .row:last-child { border-bottom: none; }
+  .stack-table .row.head {
+    background: var(--cream); font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--ink-3); font-weight: 600;
+  }
+  .stack-table .family { font-weight: 600; }
+  .stack-table .role { color: var(--ink-2); }
+  .stack-table .where { color: var(--ink-2); }
+
+  /* ======================== MOTION ======================== */
+  .motion-grid {
+    max-width: 1240px; margin: 0 auto;
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;
+  }
+  .motion-card {
+    background: var(--teal-mid); border-radius: 18px; padding: 32px;
+    color: var(--mint); position: relative; overflow: hidden;
+    min-height: 280px;
+  }
+  .motion-card h4 {
+    font-family: 'Outfit', sans-serif; font-weight: 700; font-size: 20px;
+    letter-spacing: -0.01em; margin-bottom: 8px;
+  }
+  .motion-card p {
+    font-size: 14px; line-height: 1.6; color: rgba(225,245,238,0.7);
+  }
+  .motion-card .timing {
+    margin-top: 20px;
+    display: flex; gap: 12px; flex-wrap: wrap;
+  }
+  .motion-card .timing span {
+    font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 0.15em;
+    text-transform: uppercase; padding: 4px 10px; border: 1px solid rgba(225,245,238,0.2);
+    border-radius: 999px;
+  }
+  .motion-demo {
+    margin-top: 24px; height: 80px; border-radius: 12px;
+    background: rgba(0,0,0,0.2); position: relative; overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .demo-ball {
+    width: 28px; height: 28px; border-radius: 999px; background: var(--amber);
+    animation: bounce 2.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  }
+  @keyframes bounce {
+    0%, 100% { transform: translateX(-120px); }
+    50% { transform: translateX(120px); }
+  }
+  .demo-fade {
+    position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+    font-family: 'Patrick Hand', cursive; font-size: 22px; color: var(--cream);
+    animation: fade 3.2s ease-in-out infinite;
+  }
+  @keyframes fade {
+    0%, 100% { opacity: 0; transform: translateY(8px); }
+    40%, 60% { opacity: 1; transform: translateY(0); }
+  }
+  .demo-list { display: flex; flex-direction: column; gap: 4px; padding: 10px 18px; width: 100%; }
+  .demo-list .item {
+    height: 12px; border-radius: 4px; background: rgba(225,245,238,0.18);
+    animation: stagger 2.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  }
+  .demo-list .item:nth-child(1) { animation-delay: 0s; width: 70%; }
+  .demo-list .item:nth-child(2) { animation-delay: 0.12s; width: 50%; }
+  .demo-list .item:nth-child(3) { animation-delay: 0.24s; width: 80%; }
+  .demo-list .item:nth-child(4) { animation-delay: 0.36s; width: 60%; }
+  @keyframes stagger {
+    0%, 30% { opacity: 0.2; transform: translateX(-8px); }
+    50%, 80% { opacity: 1; transform: translateX(0); }
+    100% { opacity: 0.2; transform: translateX(-8px); }
+  }
+
+  .motion-rules {
+    max-width: 1240px; margin: 56px auto 0;
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px;
+  }
+  .motion-rule {
+    background: var(--paper); border: 1px solid var(--rule); border-radius: 12px;
+    padding: 20px;
+  }
+  .motion-rule .label {
+    font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 0.2em;
+    text-transform: uppercase; color: var(--ink-3); margin-bottom: 8px;
+  }
+  .motion-rule .value {
+    font-family: 'IBM Plex Mono', monospace; font-size: 15px; color: var(--ink); font-weight: 600;
+  }
+  .motion-rule .desc {
+    font-size: 13px; color: var(--ink-2); margin-top: 8px; line-height: 1.5;
+  }
+
+  /* ======================== IMAGERY ======================== */
+  .imagery-grid {
+    max-width: 1240px; margin: 0 auto;
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px;
+  }
+  .imagery-card {
+    border-radius: 18px; overflow: hidden;
+    border: 1px solid var(--rule); background: #fff;
+  }
+  .imagery-preview {
+    height: 280px; position: relative; overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .imagery-card .meta {
+    padding: 24px; border-top: 1px solid var(--rule);
+  }
+  .imagery-card h4 {
+    font-family: 'Outfit', sans-serif; font-weight: 700; font-size: 18px;
+    letter-spacing: -0.01em; margin-bottom: 8px;
+  }
+  .imagery-card p { font-size: 14px; line-height: 1.6; color: var(--ink-2); }
+  .imagery-card .tags { margin-top: 12px; display: flex; gap: 8px; flex-wrap: wrap; }
+  .imagery-card .tag {
+    font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 0.15em;
+    text-transform: uppercase; padding: 3px 10px; border: 1px solid var(--rule-2);
+    border-radius: 999px; color: var(--ink-2);
+  }
+
+  /* Faux food photo */
+  .faux-photo-warm {
+    background:
+      radial-gradient(circle at 30% 30%, #ffd591 0%, #e8a020 35%, transparent 70%),
+      radial-gradient(circle at 70% 65%, #d36c1f 0%, #8b4513 50%, transparent 80%),
+      linear-gradient(135deg, #2a1810 0%, #4a2c1a 100%);
+  }
+  .faux-photo-fresh {
+    background:
+      radial-gradient(circle at 25% 35%, #5dcaa5 0%, #1d9e75 40%, transparent 75%),
+      radial-gradient(circle at 75% 70%, #faeeda 0%, #e1f5ee 50%, transparent 80%),
+      linear-gradient(135deg, #04342c 0%, #0f6e56 100%);
+  }
+  .imagery-preview .label {
+    position: absolute; bottom: 14px; left: 14px;
+    font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 0.2em;
+    text-transform: uppercase; color: rgba(255,255,255,0.85);
+    background: rgba(0,0,0,0.4); padding: 4px 10px; border-radius: 4px;
+    backdrop-filter: blur(4px);
+  }
+
+  .imagery-handnote {
+    background: var(--cream);
+    display: flex; align-items: center; justify-content: center;
+    flex-direction: column; gap: 14px;
+  }
+  .imagery-handnote .scrap {
+    background: var(--paper); padding: 18px 24px;
+    box-shadow: 0 8px 24px rgba(4,52,44,0.1), 0 2px 6px rgba(4,52,44,0.06);
+    transform: rotate(-2deg);
+    font-family: 'Patrick Hand', cursive; font-size: 22px;
+    color: var(--ink); line-height: 1.5;
+  }
+  .imagery-handnote .scrap.b { transform: rotate(1.5deg); margin-top: -20px; }
+
+  .imagery-pattern {
+    background:
+      repeating-linear-gradient(0deg, transparent, transparent 39px, rgba(4,52,44,0.06) 39px, rgba(4,52,44,0.06) 40px),
+      var(--cream);
+    position: relative;
+  }
+  .imagery-pattern::after {
+    content: ""; position: absolute;
+    left: 28px; top: 0; bottom: 0; width: 1px; background: rgba(163,45,45,0.3);
+  }
+  .imagery-pattern .scribble {
+    font-family: 'Patrick Hand', cursive;
+    color: var(--ink); font-size: 20px; line-height: 40px;
+    padding: 16px 50px;
+  }
+
+  /* ======================== ICONOGRAPHY ======================== */
+  .icon-spec {
+    max-width: 1240px; margin: 0 auto;
+    display: grid; grid-template-columns: 1fr 2fr; gap: 32px;
+  }
+  .icon-rules {
+    background: var(--paper); border: 1px solid var(--rule); border-radius: 18px;
+    padding: 32px;
+  }
+  .icon-rules h4 {
+    font-family: 'Outfit', sans-serif; font-weight: 700; font-size: 20px;
+    letter-spacing: -0.01em; margin-bottom: 16px;
+  }
+  .icon-rules dl { display: grid; grid-template-columns: 1fr 1.5fr; gap: 12px 16px; }
+  .icon-rules dt {
+    font-family: 'IBM Plex Mono', monospace; font-size: 11px;
+    color: var(--ink-3); text-transform: uppercase; letter-spacing: 0.15em;
+  }
+  .icon-rules dd {
+    font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: var(--ink); font-weight: 500;
+  }
+  .icon-set {
+    background: #fff; border: 1px solid var(--rule); border-radius: 18px; padding: 32px;
+  }
+  .icon-set h4 {
+    font-family: 'Outfit', sans-serif; font-weight: 700; font-size: 20px;
+    letter-spacing: -0.01em; margin-bottom: 24px;
+  }
+  .icon-grid {
+    display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px;
+  }
+  .icon-cell {
+    aspect-ratio: 1; background: var(--paper); border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    color: var(--teal-deep);
+  }
+  .icon-cell svg {
+    width: 28px; height: 28px; stroke: currentColor; stroke-width: 1.75;
+    fill: none; stroke-linecap: round; stroke-linejoin: round;
+  }
+  .icon-name {
+    font-family: 'IBM Plex Mono', monospace; font-size: 9px; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--ink-3); text-align: center; margin-top: 6px;
+  }
+
+  /* ======================== COMPONENTS ======================== */
+  .comp-grid {
+    max-width: 1240px; margin: 0 auto;
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px;
+  }
+  .comp-card {
+    background: var(--paper); border: 1px solid var(--rule); border-radius: 18px;
+    padding: 32px; display: flex; flex-direction: column; gap: 20px;
+  }
+  .comp-card h4 {
+    font-family: 'Outfit', sans-serif; font-weight: 700; font-size: 18px;
+    letter-spacing: -0.01em;
+  }
+  .comp-card .stage {
+    background: var(--cream); border-radius: 12px; padding: 32px;
+    display: flex; flex-direction: column; gap: 16px; align-items: flex-start;
+  }
+  .comp-card .stage.dark {
+    background: var(--teal-deep); color: var(--mint);
+  }
+  .comp-card .specs {
+    font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: var(--ink-3);
+    line-height: 1.7;
+  }
+
+  .pantry-card {
+    background: #fff; border: 1px solid var(--rule); border-radius: 14px;
+    padding: 16px 20px; display: flex; align-items: center; justify-content: space-between;
+    width: 100%; max-width: 320px;
+  }
+  .pantry-card .name { font-family: 'Patrick Hand', cursive; font-size: 18px; color: var(--ink); }
+  .pill {
+    font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 0.12em;
+    text-transform: uppercase; padding: 4px 10px; border-radius: 999px; font-weight: 600;
+  }
+  .pill-good { background: rgba(29,158,117,0.15); color: var(--green); }
+  .pill-warn { background: rgba(232,160,32,0.18); color: var(--amber-deep); }
+  .pill-bad { background: rgba(163,45,45,0.12); color: var(--danger); }
+
+  .input-demo {
+    width: 100%; max-width: 360px;
+    padding: 14px 18px; border-radius: 12px; border: 1.5px solid var(--rule-2);
+    background: #fff; font-family: 'Outfit', sans-serif; font-size: 15px;
+    color: var(--ink); outline: none;
+  }
+  .input-demo:focus { border-color: var(--green); box-shadow: 0 0 0 3px rgba(29,158,117,0.15); }
+  .input-demo::placeholder { color: var(--ink-3); }
+
+  .badge-demo {
+    font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.18em;
+    text-transform: uppercase; padding: 5px 12px; border-radius: 6px; font-weight: 600;
+    display: inline-block;
+  }
+
+  /* ======================== SPACING / RADIUS ======================== */
+  .radius-grid {
+    max-width: 1240px; margin: 0 auto;
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px;
+  }
+  .radius-card {
+    background: var(--paper); border: 1px solid var(--rule); border-radius: 14px;
+    padding: 24px; display: flex; flex-direction: column; gap: 14px; align-items: center;
+  }
+  .radius-card .demo { width: 64px; height: 64px; background: var(--teal-deep); }
+  .radius-card .name {
+    font-family: 'IBM Plex Mono', monospace; font-size: 13px; font-weight: 600; color: var(--ink);
+  }
+  .radius-card .px {
+    font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: var(--ink-3);
+  }
+  .radius-card .use {
+    font-size: 12px; color: var(--ink-2); text-align: center; line-height: 1.5;
+  }
+
+  .scale-strip {
+    max-width: 1240px; margin: 56px auto 0;
+    background: var(--paper); border: 1px solid var(--rule); border-radius: 18px; padding: 32px;
+  }
+  .scale-strip h3 {
+    font-family: 'Outfit', sans-serif; font-weight: 700; font-size: 20px; margin-bottom: 24px;
+  }
+  .scale-row {
+    display: flex; align-items: center; gap: 16px; padding: 10px 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  .scale-row:last-child { border-bottom: none; }
+  .scale-row .name { width: 80px; font-family: 'IBM Plex Mono', monospace; font-size: 12px; font-weight: 600; }
+  .scale-row .px { width: 80px; font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: var(--ink-3); }
+  .scale-row .bar { flex: 1; height: 16px; background: var(--amber); border-radius: 4px; }
+
+  /* ======================== VOICE ======================== */
+  .voice-stage {
+    max-width: 1240px; margin: 0 auto;
+    display: grid; grid-template-columns: 1.2fr 1fr; gap: 32px;
+  }
+  .voice-pillars { display: flex; flex-direction: column; gap: 16px; }
+  .voice-pillar {
+    background: rgba(225,245,238,0.04); border: 1px solid rgba(225,245,238,0.1);
+    border-radius: 16px; padding: 28px;
+  }
+  .voice-pillar .label {
+    font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.2em;
+    text-transform: uppercase; color: var(--amber); font-weight: 600;
+  }
+  .voice-pillar h4 {
+    font-family: 'Outfit', sans-serif; font-weight: 700; font-size: 22px;
+    letter-spacing: -0.02em; margin-top: 8px; color: var(--mint);
+  }
+  .voice-pillar blockquote {
+    margin-top: 14px; font-size: 16px; line-height: 1.65; font-style: italic;
+    color: rgba(225,245,238,0.75); border-left: 2px solid var(--amber); padding-left: 16px;
+  }
+
+  .voice-rules {
+    background: rgba(225,245,238,0.04); border: 1px solid rgba(225,245,238,0.1);
+    border-radius: 16px; padding: 28px;
+    display: flex; flex-direction: column; gap: 18px;
+  }
+  .voice-rules h4 {
+    font-family: 'Outfit', sans-serif; font-weight: 700; font-size: 20px; color: var(--mint);
+  }
+  .voice-rule { display: grid; grid-template-columns: 60px 1fr; gap: 14px; align-items: start; }
+  .voice-rule .tick {
+    font-family: 'IBM Plex Mono', monospace; font-size: 11px; font-weight: 700; letter-spacing: 0.15em;
+    padding: 3px 8px; border-radius: 4px; text-transform: uppercase;
+  }
+  .voice-rule .tick.do { background: rgba(29,158,117,0.2); color: var(--green); }
+  .voice-rule .tick.dont { background: rgba(163,45,45,0.2); color: #f09595; }
+  .voice-rule .text {
+    font-family: 'Outfit', sans-serif; font-size: 14px; color: rgba(225,245,238,0.8); line-height: 1.55;
+  }
+
+  /* ======================== EMPTY/ERROR ======================== */
+  .state-grid {
+    max-width: 1240px; margin: 0 auto;
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;
+  }
+  .state-card {
+    background: var(--paper); border: 1px solid var(--rule); border-radius: 18px;
+    padding: 32px; display: flex; flex-direction: column; gap: 18px;
+  }
+  .state-card .label {
+    font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.2em;
+    text-transform: uppercase; color: var(--amber-deep); font-weight: 600;
+  }
+  .state-card h4 {
+    font-family: 'Outfit', sans-serif; font-weight: 700; font-size: 20px;
+    letter-spacing: -0.02em; color: var(--ink);
+  }
+  .state-card .body {
+    font-size: 14px; line-height: 1.6; color: var(--ink-2);
+  }
+  .state-card .copy-block {
+    background: #fff; border: 1px solid var(--rule); border-radius: 12px; padding: 18px;
+    font-family: 'Outfit', sans-serif; font-size: 14px; color: var(--ink); line-height: 1.55;
+  }
+  .state-card .copy-block .lead { font-weight: 700; font-size: 16px; margin-bottom: 6px; }
+
+  /* ======================== FOOTER ======================== */
+  .guide-foot {
+    background: var(--teal-deeper); color: rgba(225,245,238,0.5);
+    padding: 56px 32px; text-align: center;
+  }
+  .guide-foot .mark {
+    display: inline-flex; align-items: center; gap: 10px; margin-bottom: 16px;
+  }
+  .guide-foot .mark .icon {
+    width: 28px; height: 28px; border-radius: 7px; background: var(--green);
+    color: var(--teal-deep); display: flex; align-items: center; justify-content: center;
+    font-family: 'Outfit', sans-serif; font-weight: 800; font-size: 16px;
+  }
+  .guide-foot .mark .name {
+    font-family: 'Outfit', sans-serif; font-weight: 600; color: var(--mint); font-size: 14px;
+  }
+  .guide-foot .meta { font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; }
+
+  @media (max-width: 900px) {
+    .palette-hero, .imagery-grid, .icon-spec, .comp-grid, .voice-stage, .stack-decision {
+      grid-template-columns: 1fr;
+    }
+    .section-head { grid-template-columns: 1fr; gap: 16px; }
+    .cta-rule, .motion-rules, .radius-grid, .state-grid, .motion-grid, .type-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+    .icon-grid { grid-template-columns: repeat(4, 1fr); }
+    section { padding: 80px 24px; }
+    .hero { padding: 64px 24px 80px; }
+    .stack-table .row { grid-template-columns: 1fr; gap: 6px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ HERO ============ -->
+<header class="hero">
+  <div class="hero-inner">
+    <div class="hero-top">
+      <div class="hero-mark">
+        <div class="hero-mark-icon">G</div>
+        <div class="hero-mark-text">grubshelf</div>
+      </div>
+      <div class="hero-version">Brand Guide · v2.0 · May 2026</div>
+    </div>
+
+    <div class="eyebrow" style="color: var(--amber); margin-bottom: 24px;">A guide for building it</div>
+    <h1>
+      The list on the fridge<br>
+      <span class="dim">should follow you</span><br>
+      <span class="accent">to the store.</span>
+    </h1>
+    <p class="hero-tagline">
+      This guide isn't a moodboard. It's the source of truth for everything that wears the GrubShelf name — pixels, words, and the spaces in between. Rev it, argue with it, ship from it.
+    </p>
+
+    <div class="hero-meta">
+      <span><b>01</b> Color</span>
+      <span><b>02</b> Type</span>
+      <span><b>03</b> Motion</span>
+      <span><b>04</b> Imagery</span>
+      <span><b>05</b> Iconography</span>
+      <span><b>06</b> Components</span>
+      <span><b>07</b> Spacing</span>
+      <span><b>08</b> Voice</span>
+      <span><b>09</b> States</span>
+    </div>
+  </div>
+</header>
+
+<nav class="toc">
+  <div class="toc-inner">
+    <span class="toc-num">JUMP</span>
+    <a href="#color">Color</a>
+    <a href="#type">Type</a>
+    <a href="#motion">Motion</a>
+    <a href="#imagery">Imagery</a>
+    <a href="#iconography">Icons</a>
+    <a href="#components">Components</a>
+    <a href="#spacing">Spacing</a>
+    <a href="#voice">Voice</a>
+    <a href="#states">States</a>
+  </div>
+</nav>
+
+<!-- ============ 01 COLOR ============ -->
+<section id="color" class="section-cream">
+  <div class="section-head">
+    <div class="num">01 / Color</div>
+    <div>
+      <h2>Three colors do most of the work. The rest are quiet.</h2>
+      <p class="lede">
+        Deep teal grounds. Amber is the only color that gets to shout — that's why it's the primary CTA. Cream is the room everything sits in. Anything beyond these three is a supporting role: status, surface, or text — and should never compete for attention.
+      </p>
+    </div>
+  </div>
+
+  <div class="palette-hero">
+    <div class="ph-tile ph-primary">
+      <div>
+        <div class="ph-name">Deep Teal</div>
+        <div class="ph-role">Primary · grounds the brand</div>
+      </div>
+      <div class="ph-meta">
+        <span class="ph-hex">#04342C</span>
+        <span>--gs-teal-deep</span>
+      </div>
+    </div>
+    <div class="ph-tile ph-amber">
+      <div>
+        <div class="ph-name">Amber</div>
+        <div class="ph-role">Action · the only "shout" color</div>
+      </div>
+      <div class="ph-meta">
+        <span class="ph-hex">#E8A020</span>
+        <span>--gs-amber</span>
+      </div>
+    </div>
+    <div class="ph-tile ph-cream">
+      <div>
+        <div class="ph-name">Cream</div>
+        <div class="ph-role">Surface · warm room tone</div>
+      </div>
+      <div class="ph-meta">
+        <span class="ph-hex">#FAEEDA</span>
+        <span>--gs-cream</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="palette-grid">
+    <div class="swatch"><div class="swatch-color" style="background:#021f1a"></div><div class="swatch-info"><div class="swatch-name">Teal Deeper</div><div class="swatch-hex">#021F1A · --teal-deeper</div></div></div>
+    <div class="swatch"><div class="swatch-color" style="background:#0f6e56"></div><div class="swatch-info"><div class="swatch-name">Teal Mid</div><div class="swatch-hex">#0F6E56 · --teal-mid</div></div></div>
+    <div class="swatch"><div class="swatch-color" style="background:#1d9e75"></div><div class="swatch-info"><div class="swatch-name">Green</div><div class="swatch-hex">#1D9E75 · success</div></div></div>
+    <div class="swatch"><div class="swatch-color" style="background:#e1f5ee"></div><div class="swatch-info"><div class="swatch-name">Mint</div><div class="swatch-hex">#E1F5EE · dark-mode text</div></div></div>
+    <div class="swatch"><div class="swatch-color" style="background:#ba7517"></div><div class="swatch-info"><div class="swatch-name">Amber Deep</div><div class="swatch-hex">#BA7517 · warning</div></div></div>
+    <div class="swatch"><div class="swatch-color" style="background:#a32d2d"></div><div class="swatch-info"><div class="swatch-name">Danger</div><div class="swatch-hex">#A32D2D · errors only</div></div></div>
+    <div class="swatch"><div class="swatch-color" style="background:#1a1a18"></div><div class="swatch-info"><div class="swatch-name">Ink</div><div class="swatch-hex">#1A1A18 · body text</div></div></div>
+    <div class="swatch"><div class="swatch-color" style="background:#5f5e5a"></div><div class="swatch-info"><div class="swatch-name">Ink 2</div><div class="swatch-hex">#5F5E5A · secondary</div></div></div>
+  </div>
+
+  <!-- CTA hierarchy decision -->
+  <div class="cta-rule">
+    <h3>The CTA hierarchy — settled.</h3>
+    <p class="lede">
+      One primary action per surface. <b>Amber is reserved for it.</b> Old guide had three button styles fighting each other; this is the order of precedence. Don't break it.
+    </p>
+    <div class="cta-card">
+      <div class="cta-rank">Primary · 01</div>
+      <button class="btn-amber">Try the beta</button>
+      <p class="cta-when">Use exactly once per page. The thing you most want done. <b>Amber on cream</b> or <b>amber on teal</b> only.</p>
+    </div>
+    <div class="cta-card">
+      <div class="cta-rank">Secondary · 02</div>
+      <button class="btn-teal">See the story</button>
+      <p class="cta-when">Soft alternative for users not ready for the primary action. Quiet, but legible.</p>
+    </div>
+    <div class="cta-card">
+      <div class="cta-rank">Tertiary · 03</div>
+      <button class="btn-ghost">Learn more</button>
+      <p class="cta-when">Inline links and exploratory paths. Never on the fold.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 02 TYPE ============ -->
+<section id="type" class="section-paper">
+  <div class="section-head">
+    <div class="num">02 / Typography</div>
+    <div>
+      <h2>One face does the talking. Three more do specific jobs.</h2>
+      <p class="lede">
+        Outfit handles everything from hero to body — its low contrast at body sizes is honest, and its tight tracking at display sizes feels confident. Inter is gone. The Patrick Hand accent is the brand's signature and gets used sparingly — only on grocery items, scribbled notes, and lists.
+      </p>
+    </div>
+  </div>
+
+  <!-- Display sample -->
+  <div class="type-stage">
+    <div class="type-meta">
+      <b>Outfit</b><span>Display</span><span>700 · 88/96 · -0.03em</span>
+    </div>
+    <div class="type-display">
+      Plan smarter. Shop better.<br>
+      <span class="dim">Waste less.</span>
+    </div>
+  </div>
+
+  <!-- Body sample -->
+  <div class="type-stage">
+    <div class="type-meta">
+      <b>Outfit</b><span>Body</span><span>400 · 18/30</span>
+    </div>
+    <p class="type-body">
+      Your kitchen, sorted. Track pantry, expiry, meals, and shopping in one place. Less waste, fewer surprises — and the cilantro you forgot about, rescued before it goes blue.
+    </p>
+  </div>
+
+  <!-- Mono sample -->
+  <div class="type-stage" style="background:#1a1a18; border-color:#1a1a18;">
+    <div class="type-meta" style="color: rgba(225,245,238,0.5);">
+      <b style="color: var(--amber);">IBM Plex Mono</b><span>Technical · labels · code</span><span>500 · 13/22 · 0.18em tracked</span>
+    </div>
+    <div class="type-mono-sample" style="color: var(--mint);">
+      EXPIRES IN 2 DAYS · –-gs-amber: #e8a020;
+    </div>
+  </div>
+
+  <!-- Hand sample -->
+  <div class="type-stage" style="background: var(--cream);">
+    <div class="type-meta">
+      <b>Patrick Hand</b><span>Signature accent</span><span>400 · 30/45</span>
+    </div>
+    <div class="type-hand-sample">eggs / oat milk / ??? something green / (call mom)</div>
+  </div>
+
+  <div class="type-grid">
+    <div class="weight"><div class="num">400 / Regular</div><div class="sample">Body, secondary</div></div>
+    <div class="weight"><div class="num">500 / Medium</div><div class="sample">Subhead, label</div></div>
+    <div class="weight"><div class="num">600 / Semibold</div><div class="sample">Button, lead</div></div>
+    <div class="weight"><div class="num">700 / Bold</div><div class="sample" style="font-weight:700;">Display</div></div>
+  </div>
+
+  <div class="stack-decision">
+    <div>
+      <h3>Why Outfit, not Inter.</h3>
+      <p>
+        Inter is technically excellent and used by every SaaS company. Outfit has more personality at display sizes and reads cleaner at body — it's the one font GrubShelf can own without a custom typeface. Removing Inter cut the stack from four families to three and made the brand feel less generic.
+      </p>
+    </div>
+    <div class="stack-table">
+      <div class="row head">
+        <div>Family</div><div>Role</div><div>Where</div>
+      </div>
+      <div class="row">
+        <div class="family">Outfit</div>
+        <div class="role">Display + body</div>
+        <div class="where">All headlines, all paragraphs, UI</div>
+      </div>
+      <div class="row">
+        <div class="family">IBM Plex Mono</div>
+        <div class="role">Technical accent</div>
+        <div class="where">Labels, eyebrows, expiry pills, code</div>
+      </div>
+      <div class="row">
+        <div class="family">Patrick Hand</div>
+        <div class="role">Signature</div>
+        <div class="where">Grocery items, scribbled notes only</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 03 MOTION ============ -->
+<section id="motion" class="section-dark">
+  <div class="section-head">
+    <div class="num">03 / Motion</div>
+    <div>
+      <h2>Motion is a verb, not a decoration.</h2>
+      <p class="lede">
+        Animation either communicates state ("this saved", "this expired") or it doesn't ship. Floating orbs and pulsing rings without purpose feel impressive once and slow forever after. Three motion archetypes — that's the whole vocabulary.
+      </p>
+    </div>
+  </div>
+
+  <div class="motion-grid">
+    <div class="motion-card">
+      <h4>Glide</h4>
+      <p>Items entering or settling. Long, slow, almost casual — like something being put away on a shelf.</p>
+      <div class="timing">
+        <span>650ms</span>
+        <span>cubic-bezier(0.22, 1, 0.36, 1)</span>
+      </div>
+      <div class="motion-demo">
+        <div class="demo-list">
+          <div class="item"></div>
+          <div class="item"></div>
+          <div class="item"></div>
+          <div class="item"></div>
+        </div>
+      </div>
+    </div>
+    <div class="motion-card">
+      <h4>Snap</h4>
+      <p>Confirmations. A check appears, an item gets crossed off, the badge pops. Short and certain.</p>
+      <div class="timing">
+        <span>240ms</span>
+        <span>spring(stiffness 320, damping 22)</span>
+      </div>
+      <div class="motion-demo">
+        <div class="demo-ball"></div>
+      </div>
+    </div>
+    <div class="motion-card">
+      <h4>Hush</h4>
+      <p>Reveal-on-scroll for narrative content. Soft fade with a small lift — never enough to distract from reading.</p>
+      <div class="timing">
+        <span>950ms</span>
+        <span>opacity + 28px</span>
+      </div>
+      <div class="motion-demo">
+        <div class="demo-fade">cilantro · rescued</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="motion-rules">
+    <div class="motion-rule">
+      <div class="label">Default duration</div>
+      <div class="value">650ms</div>
+      <div class="desc">Anything shorter feels nervous. Anything longer feels broken.</div>
+    </div>
+    <div class="motion-rule">
+      <div class="label">Default easing</div>
+      <div class="value">0.22, 1, 0.36, 1</div>
+      <div class="desc">Soft start, decisive finish. Used everywhere except snaps.</div>
+    </div>
+    <div class="motion-rule">
+      <div class="label">Stagger</div>
+      <div class="value">80–120ms</div>
+      <div class="desc">For lists. Tight enough to feel like one thing, loose enough to read as a sequence.</div>
+    </div>
+    <div class="motion-rule">
+      <div class="label">Reduced motion</div>
+      <div class="value">Honour it</div>
+      <div class="desc">Strip all transforms; keep opacity fades only. <code>prefers-reduced-motion</code> is non-negotiable.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 04 IMAGERY ============ -->
+<section id="imagery" class="section-cream">
+  <div class="section-head">
+    <div class="num">04 / Imagery</div>
+    <div>
+      <h2>Real food, lived-in. Or no food at all.</h2>
+      <p class="lede">
+        Three image archetypes. Stock food photography — the kind with mist on the kale and a glistening avocado — is banned. We show food the way it actually is: a bowl on a Tuesday, a paper scrap with three things scrawled on it, or nothing.
+      </p>
+    </div>
+  </div>
+
+  <div class="imagery-grid">
+    <div class="imagery-card">
+      <div class="imagery-preview faux-photo-warm">
+        <div class="label">Photography · warm</div>
+      </div>
+      <div class="meta">
+        <h4>Tuesday-night photography</h4>
+        <p>Top-down, natural light, slight shadow. Imperfect plating. Ingredients that look like they came from a fridge, not a studio. Warm tones lean amber/cream; cool tones lean teal/mint.</p>
+        <div class="tags">
+          <span class="tag">Top-down</span>
+          <span class="tag">Natural light</span>
+          <span class="tag">No mist</span>
+          <span class="tag">No glistening</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="imagery-card">
+      <div class="imagery-preview imagery-handnote">
+        <div class="scrap">eggs<br>oat milk<br>?? something green</div>
+        <div class="scrap b">(call mom)</div>
+      </div>
+      <div class="meta">
+        <h4>Handwritten paper scraps</h4>
+        <p>The brand's recurring object. Patrick Hand on cream paper, slight rotation, soft drop shadow. Always feels like it's just been ripped off the fridge — never digital.</p>
+        <div class="tags">
+          <span class="tag">Patrick Hand</span>
+          <span class="tag">±3° rotation</span>
+          <span class="tag">Cream paper</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="imagery-card">
+      <div class="imagery-preview faux-photo-fresh">
+        <div class="label">Photography · cool</div>
+      </div>
+      <div class="meta">
+        <h4>The fresh-side counterpoint</h4>
+        <p>Mint-and-teal shot for the "after" — the meal that came together, the rescued ingredient. Same rules: real, imperfect, on a Tuesday. Used sparingly to balance amber-warm imagery.</p>
+        <div class="tags">
+          <span class="tag">Cool tones</span>
+          <span class="tag">Composed</span>
+          <span class="tag">Sparingly</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="imagery-card">
+      <div class="imagery-preview imagery-pattern">
+        <div class="scribble">milk · 2%<br>tomatoes (4)<br>cilantro!!!</div>
+      </div>
+      <div class="meta">
+        <h4>The empty page</h4>
+        <p>Lined paper or fridge-magnet textures, sometimes with a partial scribble. For section breaks, errors, empty states, and 404s. The visual equivalent of "we'll write it down for you."</p>
+        <div class="tags">
+          <span class="tag">Texture</span>
+          <span class="tag">Pattern</span>
+          <span class="tag">Empty states</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 05 ICONOGRAPHY ============ -->
+<section id="iconography" class="section-paper">
+  <div class="section-head">
+    <div class="num">05 / Iconography</div>
+    <div>
+      <h2>Hand-drawn warmth, mathematical precision.</h2>
+      <p class="lede">
+        Stroked, rounded, never filled. 1.75px stroke at 24×24 grid. Slight imperfection in corner radii — icons should feel sketched, not generated. No emoji in product UI. Marketing pages may use one or two for warmth, but never more than two per screen.
+      </p>
+    </div>
+  </div>
+
+  <div class="icon-spec">
+    <div class="icon-rules">
+      <h4>Specs</h4>
+      <dl>
+        <dt>Grid</dt><dd>24 × 24px</dd>
+        <dt>Stroke</dt><dd>1.75px</dd>
+        <dt>Caps</dt><dd>Round</dd>
+        <dt>Joins</dt><dd>Round</dd>
+        <dt>Fill</dt><dd>None (always stroked)</dd>
+        <dt>Color</dt><dd>currentColor — inherits</dd>
+        <dt>Min size</dt><dd>16px (UI), 28px (marketing)</dd>
+        <dt>Max size</dt><dd>40px without redrawing at higher fidelity</dd>
+      </dl>
+    </div>
+    <div class="icon-set">
+      <h4>The library — twelve to start</h4>
+      <div class="icon-grid">
+        <div>
+          <div class="icon-cell"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 7v12a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1V7M4 7l2-3h12l2 3"/><path d="M9 11v6M15 11v6"/></svg></div>
+          <div class="icon-name">Pantry</div>
+        </div>
+        <div>
+          <div class="icon-cell"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+          <div class="icon-name">Expiry</div>
+        </div>
+        <div>
+          <div class="icon-cell"><svg viewBox="0 0 24 24"><path d="M5 6h14l-1 13a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6z"/><path d="M9 6V4a3 3 0 0 1 6 0v2"/></svg></div>
+          <div class="icon-name">Shop</div>
+        </div>
+        <div>
+          <div class="icon-cell"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 9h8M8 13h8M8 17h5"/></svg></div>
+          <div class="icon-name">List</div>
+        </div>
+        <div>
+          <div class="icon-cell"><svg viewBox="0 0 24 24"><path d="M12 2l3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1 3-6z"/></svg></div>
+          <div class="icon-name">Saved</div>
+        </div>
+        <div>
+          <div class="icon-cell"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
+          <div class="icon-name">Notes</div>
+        </div>
+        <div>
+          <div class="icon-cell"><svg viewBox="0 0 24 24"><path d="M3 12l3 3 5-5M14 8l5-5M14 16l5 5"/></svg></div>
+          <div class="icon-name">Done</div>
+        </div>
+        <div>
+          <div class="icon-cell"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></div>
+          <div class="icon-name">Add</div>
+        </div>
+        <div>
+          <div class="icon-cell"><svg viewBox="0 0 24 24"><path d="M3 6h18M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2M6 6l1 14a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-14"/></svg></div>
+          <div class="icon-name">Toss</div>
+        </div>
+        <div>
+          <div class="icon-cell"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg></div>
+          <div class="icon-name">Search</div>
+        </div>
+        <div>
+          <div class="icon-cell"><svg viewBox="0 0 24 24"><path d="M12 2v4M12 18v4M2 12h4M18 12h4M5 5l3 3M16 16l3 3M5 19l3-3M16 8l3-3"/></svg></div>
+          <div class="icon-name">Fresh</div>
+        </div>
+        <div>
+          <div class="icon-cell"><svg viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg></div>
+          <div class="icon-name">Layout</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 06 COMPONENTS ============ -->
+<section id="components" class="section-cream">
+  <div class="section-head">
+    <div class="num">06 / Components</div>
+    <div>
+      <h2>The eight pieces everything is built from.</h2>
+      <p class="lede">
+        Buttons, inputs, pantry cards, expiry pills, badges, lists, sheets, and the toast. If you find yourself drawing something else, ask first. The vocabulary is small on purpose — it's how the product feels coherent across pantry, shopping, and meals.
+      </p>
+    </div>
+  </div>
+
+  <div class="comp-grid">
+    <!-- Buttons -->
+    <div class="comp-card">
+      <h4>01 · Buttons</h4>
+      <div class="stage" style="flex-direction: row; flex-wrap: wrap; align-items: center;">
+        <button class="btn-amber" style="border:none; padding:14px 24px; border-radius:12px; font-family:'Outfit'; font-weight:700; font-size:14px;">Try the beta</button>
+        <button class="btn-teal" style="border:none; padding:14px 24px; border-radius:12px; font-family:'Outfit'; font-weight:700; font-size:14px;">Learn more</button>
+        <button class="btn-ghost" style="background:transparent; padding:12px 22px; border-radius:12px; border:2px solid var(--teal-deep); color:var(--teal-deep); font-family:'Outfit'; font-weight:700; font-size:14px;">Cancel</button>
+      </div>
+      <div class="specs">radius 12px · padding 14×24 · weight 700 · 14/20</div>
+    </div>
+
+    <!-- Input -->
+    <div class="comp-card">
+      <h4>02 · Input</h4>
+      <div class="stage" style="background:#fff; border:1px solid var(--rule);">
+        <input class="input-demo" placeholder="add to pantry…">
+      </div>
+      <div class="specs">radius 12px · 14×18 padding · 1.5px border · focus ring 3px green</div>
+    </div>
+
+    <!-- Pantry card -->
+    <div class="comp-card">
+      <h4>03 · Pantry card</h4>
+      <div class="stage">
+        <div class="pantry-card">
+          <span class="name">avocados</span>
+          <span class="pill pill-warn">2 days</span>
+        </div>
+        <div class="pantry-card">
+          <span class="name">spinach</span>
+          <span class="pill pill-bad">today</span>
+        </div>
+        <div class="pantry-card">
+          <span class="name">milk · 2%</span>
+          <span class="pill pill-good">5 days</span>
+        </div>
+      </div>
+      <div class="specs">radius 14px · Patrick Hand item name · mono pill</div>
+    </div>
+
+    <!-- Pills/badges -->
+    <div class="comp-card">
+      <h4>04 · Pills &amp; badges</h4>
+      <div class="stage" style="flex-direction: row; flex-wrap: wrap; gap: 10px;">
+        <span class="badge-demo" style="background:rgba(232,160,32,0.15); color:var(--amber-deep);">New feature</span>
+        <span class="badge-demo" style="background:rgba(29,158,117,0.15); color:var(--green);">Synced</span>
+        <span class="badge-demo" style="background:var(--amber); color:var(--amber-text); border-radius:999px; padding:5px 14px;">What's new</span>
+        <span class="pill pill-warn">2 days</span>
+        <span class="pill pill-bad">today</span>
+        <span class="pill pill-good">5 days</span>
+      </div>
+      <div class="specs">badge radius 6 · pill radius 999 · mono · 0.18em tracked</div>
+    </div>
+
+    <!-- Toast -->
+    <div class="comp-card">
+      <h4>05 · Toast</h4>
+      <div class="stage dark">
+        <div style="background: rgba(225,245,238,0.08); border:1px solid rgba(225,245,238,0.15); padding:14px 18px; border-radius:12px; display:flex; align-items:center; gap:12px; max-width: 360px;">
+          <div style="width:24px; height:24px; border-radius:6px; background: var(--green); color: var(--teal-deep); display:flex; align-items:center; justify-content:center; font-size:14px; font-weight:700;">✓</div>
+          <span style="color: var(--mint); font-size:14px;">Avocados added. Expires Friday.</span>
+        </div>
+      </div>
+      <div class="specs">snap-in 240ms · auto-dismiss 4s · only for confirmations</div>
+    </div>
+
+    <!-- List -->
+    <div class="comp-card">
+      <h4>06 · Shopping list</h4>
+      <div class="stage" style="background: #fff;">
+        <div style="width:100%; max-width:320px; padding:14px 18px; border:1px solid var(--rule); border-radius:14px;">
+          <div style="font-family:'IBM Plex Mono', monospace; font-size:10px; letter-spacing:0.18em; text-transform:uppercase; color: var(--ink-3); margin-bottom:10px;">Today's run · 2/4</div>
+          <div style="display:flex; flex-direction:column; gap:8px;">
+            <div style="display:flex; align-items:center; gap:10px;"><div style="width:18px; height:18px; border:1.5px solid var(--green); background: var(--green); border-radius:5px; display:flex; align-items:center; justify-content:center; color:#fff; font-size:11px;">✓</div><span class="hand" style="font-size:18px; text-decoration: line-through; color: var(--ink-3);">eggs</span></div>
+            <div style="display:flex; align-items:center; gap:10px;"><div style="width:18px; height:18px; border:1.5px solid var(--green); background: var(--green); border-radius:5px; display:flex; align-items:center; justify-content:center; color:#fff; font-size:11px;">✓</div><span class="hand" style="font-size:18px; text-decoration: line-through; color: var(--ink-3);">oat milk</span></div>
+            <div style="display:flex; align-items:center; gap:10px;"><div style="width:18px; height:18px; border:1.5px solid var(--rule-2); border-radius:5px;"></div><span class="hand" style="font-size:18px; color: var(--ink);">spinach</span></div>
+            <div style="display:flex; align-items:center; gap:10px;"><div style="width:18px; height:18px; border:1.5px solid var(--rule-2); border-radius:5px;"></div><span class="hand" style="font-size:18px; color: var(--ink);">tomatoes</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="specs">items in Patrick Hand · checkboxes 18px · stagger 80ms</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 07 SPACING ============ -->
+<section id="spacing" class="section-paper">
+  <div class="section-head">
+    <div class="num">07 / Spacing &amp; radius</div>
+    <div>
+      <h2>Four radii. Eight spacing steps. Nothing in between.</h2>
+      <p class="lede">
+        The old guide had six radius tokens that were all within 4px of each other. Cut to four: badge, brand, button, full. If you can't justify why a thing isn't one of these, it shouldn't exist.
+      </p>
+    </div>
+  </div>
+
+  <div class="radius-grid">
+    <div class="radius-card">
+      <div class="demo" style="border-radius: 6px;"></div>
+      <div class="name">badge</div>
+      <div class="px">6px</div>
+      <div class="use">Badges, tags, technical labels</div>
+    </div>
+    <div class="radius-card">
+      <div class="demo" style="border-radius: 12px;"></div>
+      <div class="name">brand</div>
+      <div class="px">12px</div>
+      <div class="use">Buttons, inputs, cards, sheets</div>
+    </div>
+    <div class="radius-card">
+      <div class="demo" style="border-radius: 18px;"></div>
+      <div class="name">surface</div>
+      <div class="px">18px</div>
+      <div class="use">Large containers, hero panels</div>
+    </div>
+    <div class="radius-card">
+      <div class="demo" style="border-radius: 999px;"></div>
+      <div class="name">full</div>
+      <div class="px">999px</div>
+      <div class="use">Pills, avatars, badges (round)</div>
+    </div>
+  </div>
+
+  <div class="scale-strip">
+    <h3>Spacing scale — 8px base</h3>
+    <div class="scale-row"><div class="name">--space-1</div><div class="px">4px</div><div class="bar" style="width: 4px;"></div></div>
+    <div class="scale-row"><div class="name">--space-2</div><div class="px">8px</div><div class="bar" style="width: 8px;"></div></div>
+    <div class="scale-row"><div class="name">--space-3</div><div class="px">12px</div><div class="bar" style="width: 12px;"></div></div>
+    <div class="scale-row"><div class="name">--space-4</div><div class="px">16px</div><div class="bar" style="width: 16px;"></div></div>
+    <div class="scale-row"><div class="name">--space-6</div><div class="px">24px</div><div class="bar" style="width: 24px;"></div></div>
+    <div class="scale-row"><div class="name">--space-8</div><div class="px">32px</div><div class="bar" style="width: 32px;"></div></div>
+    <div class="scale-row"><div class="name">--space-12</div><div class="px">48px</div><div class="bar" style="width: 48px;"></div></div>
+    <div class="scale-row"><div class="name">--space-20</div><div class="px">80px</div><div class="bar" style="width: 80px;"></div></div>
+  </div>
+</section>
+
+<!-- ============ 08 VOICE ============ -->
+<section id="voice" class="section-dark">
+  <div class="section-head">
+    <div class="num">08 / Voice</div>
+    <div>
+      <h2>Sharp, helpful, a little wry. Never corporate.</h2>
+      <p class="lede">
+        GrubShelf talks like the friend who actually cooks, not the friend who reads cookbooks. Direct without being cold. Funny without trying. Specific because vague is lazy. Four pillars and a do/don't list — fight us on it but use it.
+      </p>
+    </div>
+  </div>
+
+  <div class="voice-stage">
+    <div class="voice-pillars">
+      <div class="voice-pillar">
+        <div class="label">Pillar 01 · Conversational</div>
+        <h4>Talk to one person, not a market.</h4>
+        <blockquote>You walk into a store and forget everything you came for. So you guess. You overspend. You waste food.</blockquote>
+      </div>
+      <div class="voice-pillar">
+        <div class="label">Pillar 02 · Honest &amp; direct</div>
+        <h4>Say the thing. Don't bury it in pleasantries.</h4>
+        <blockquote>Bring the list back — without the paper, the panic, or the walk of shame past the bakery twice.</blockquote>
+      </div>
+      <div class="voice-pillar">
+        <div class="label">Pillar 03 · Warm &amp; supportive</div>
+        <h4>We're on your side. Even about the cilantro.</h4>
+        <blockquote>A short email every week or so. Food hacks that actually work, recipes worth keeping, and the kind of stuff that rescues that cilantro you forgot about.</blockquote>
+      </div>
+      <div class="voice-pillar">
+        <div class="label">Pillar 04 · Action-oriented</div>
+        <h4>Verbs over adjectives. Always.</h4>
+        <blockquote>Plan smarter. Shop better. Waste less.</blockquote>
+      </div>
+    </div>
+
+    <div class="voice-rules">
+      <h4>Do / don't</h4>
+      <div class="voice-rule">
+        <div class="tick do">Do</div>
+        <div class="text">Use second person. "You" outranks "we" every time.</div>
+      </div>
+      <div class="voice-rule">
+        <div class="tick do">Do</div>
+        <div class="text">Be specific. "Saves you ~$58/month" beats "saves money."</div>
+      </div>
+      <div class="voice-rule">
+        <div class="tick do">Do</div>
+        <div class="text">Lean on small concrete nouns: cilantro, eggs, the bakery, the list.</div>
+      </div>
+      <div class="voice-rule">
+        <div class="tick do">Do</div>
+        <div class="text">Use sentence fragments. They feel like real speech.</div>
+      </div>
+      <div class="voice-rule">
+        <div class="tick dont">Don't</div>
+        <div class="text">"Empower." "Streamline." "Solution." "Journey." Never.</div>
+      </div>
+      <div class="voice-rule">
+        <div class="tick dont">Don't</div>
+        <div class="text">Capitalise the wordmark in body copy. It's <i>grubshelf</i>, lowercase.</div>
+      </div>
+      <div class="voice-rule">
+        <div class="tick dont">Don't</div>
+        <div class="text">Use exclamation marks except in error states. Confidence doesn't shout.</div>
+      </div>
+      <div class="voice-rule">
+        <div class="tick dont">Don't</div>
+        <div class="text">Promise things the product doesn't do yet. Ever.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 09 STATES ============ -->
+<section id="states" class="section-cream">
+  <div class="section-head">
+    <div class="num">09 / Empty &amp; error states</div>
+    <div>
+      <h2>The places where the voice is most tested.</h2>
+      <p class="lede">
+        Anyone can write a hero headline. The brand actually shows up in the empty fridge, the failed sync, the 404. These are not boilerplate — they get the same care as the marketing page, because they're where users are most likely to be frustrated.
+      </p>
+    </div>
+  </div>
+
+  <div class="state-grid">
+    <div class="state-card">
+      <div class="label">Empty · Pantry</div>
+      <h4>Nothing in the fridge yet.</h4>
+      <div class="copy-block">
+        <div class="lead">Your pantry's a blank slate.</div>
+        Tap <b>+</b> to add the first thing. Eggs are a great place to start. (Or whatever's already on the counter.)
+      </div>
+    </div>
+    <div class="state-card">
+      <div class="label">Error · Network</div>
+      <h4>The sync didn't take.</h4>
+      <div class="copy-block">
+        <div class="lead">Couldn't reach the cloud.</div>
+        Your changes are saved here. We'll sync when you're back online — no need to do it again.
+      </div>
+    </div>
+    <div class="state-card">
+      <div class="label">404</div>
+      <h4>The page is off-list.</h4>
+      <div class="copy-block">
+        <div class="lead">This one's not on the shelf.</div>
+        It might've been moved, or never existed. <b>Back to home →</b>
+      </div>
+    </div>
+    <div class="state-card">
+      <div class="label">Success · Subscribe</div>
+      <h4>Newsletter confirmation.</h4>
+      <div class="copy-block">
+        <div class="lead">You're in.</div>
+        First email drops soon. Check your inbox — and your spam, just in case.
+      </div>
+    </div>
+    <div class="state-card">
+      <div class="label">Empty · Search</div>
+      <h4>No results for that query.</h4>
+      <div class="copy-block">
+        <div class="lead">Nothing here matches "<i>mango chutney</i>."</div>
+        Try a simpler word, or add it as a new pantry item.
+      </div>
+    </div>
+    <div class="state-card">
+      <div class="label">Warning · Expiring</div>
+      <h4>Items going off this week.</h4>
+      <div class="copy-block">
+        <div class="lead">3 things expire in the next 48 hours.</div>
+        Spinach, the avocados, and that yogurt you forgot about. Want a meal idea?
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer class="guide-foot">
+  <div class="mark">
+    <div class="icon">G</div>
+    <div class="name">grubshelf</div>
+  </div>
+  <div class="meta">Brand Guide v2.0 · May 2026 · Internal use</div>
+  <p style="margin-top: 16px; font-size: 13px; max-width: 480px; margin-left: auto; margin-right: auto; line-height: 1.6;">
+    Argue with this. File issues. Suggest replacements. A guide that doesn't change is a guide nobody's using.
+  </p>
+</footer>
+
+</body>
+</html>

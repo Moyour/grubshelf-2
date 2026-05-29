@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GrubShelf — Hero Animation Comparison</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&family=Patrick+Hand&display=swap" rel="stylesheet">
+<style>
+  body { margin: 0; font-family: 'Outfit', sans-serif; background: #1a1a18; }
+</style>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+</head>
+<body>
+<div id="root"></div>
+<template id="__bundler_thumbnail" data-bg-color="#04342c">
+  <svg viewBox="0 0 1200 800" xmlns="http://www.w3.org/2000/svg">
+    <rect width="1200" height="800" fill="#04342c"/>
+    <rect x="380" y="220" width="280" height="360" rx="8" fill="#fff8eb" transform="rotate(-4 520 400)"/>
+    <rect x="700" y="200" width="180" height="380" rx="28" fill="#1a1a18"/>
+    <rect x="712" y="232" width="156" height="316" rx="14" fill="#faeeda"/>
+    <circle cx="970" cy="180" r="28" fill="#e8a020"/>
+  </svg>
+</template>
+<script type="text/babel" src="design-canvas.jsx"></script>
+<script type="text/babel" src="hero-a-paper-phone.jsx"></script>
+<script type="text/babel" src="hero-b-fridge-parallax.jsx"></script>
+<script type="text/babel" src="hero-c-self-writing-list.jsx"></script>
+<script type="text/babel">
+  const App = () => (
+    <DesignCanvas title="Hero animation — 3 directions" subtitle="Each plays on loop. Drag to focus, scroll to compare.">
+      <DCSection id="tier-a" title="Tier A · strongly on-brand">
+        <DCArtboard id="hero-a" label="A · Paper → phone (3D lift)" width={1100} height={620}>
+          <HeroPaperPhone />
+        </DCArtboard>
+        <DCArtboard id="hero-b" label="B · Fridge interior parallax" width={1100} height={620}>
+          <HeroFridgeParallax />
+        </DCArtboard>
+        <DCArtboard id="hero-c" label="C · Self-writing list → phone" width={1100} height={620}>
+          <HeroSelfWritingList />
+        </DCArtboard>
+      </DCSection>
+    </DesignCanvas>
+  );
+  ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>
+</body>
+</html>

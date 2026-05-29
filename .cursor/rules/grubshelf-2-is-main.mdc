@@ -1,0 +1,28 @@
+---
+description: grubshelf-2 is the canonical landing/marketing source replacing Grubshelf Web
+alwaysApply: true
+---
+
+# grubshelf-2 → main
+
+We are evolving **grubshelf-2** into the primary GrubShelf web experience. Treat it as the source of truth for marketing copy, layout, and UX decisions unless the user says otherwise.
+
+## Direction
+
+- **Target**: `grubshelf-2` (static landing in `GrubShelf Landing Page.html` + `section-*.jsx`, `hero-a-full.jsx`, etc.)
+- **Legacy / merge-from**: `Grubshelf Web` (Next.js at `Grubshelf Web/`) — align or port *from* production only when it helps; prefer grubshelf-2 decisions from this chat
+- **Goal**: grubshelf-2 replaces the current main site; changes should move the prototype toward shippable main, not drift back to old patterns
+
+## Consistency defaults (from this effort)
+
+- Primary CTA: **Get From the Shelf** → `#vf-waitlist` (newsletter signup)
+- Nav: **Features** (`#vf-features`), **FAQ** (`#v5-faq`) — no Story, Pricing, or Sign in in the hero bar
+- Voice: **From the Shelf** newsletter / **early access** for the app, not **beta** (in user-facing landing copy)
+- Savings stat: **58** without `$` in the big number
+- Footer: Features, FAQ, From the Shelf + Legal (Privacy, Terms); tagline *A quieter way through the store.*
+
+## When editing
+
+- Apply fixes in **grubshelf-2** first
+- If both repos differ, update grubshelf-2 and note what still needs porting into Next.js later
+- Do not reintroduce removed UI (phase debug chips, TestFlight/waitlist strip, hero G mark, etc.) unless explicitly requested
