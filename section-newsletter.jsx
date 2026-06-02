@@ -81,56 +81,12 @@ const NewsletterSection = () => {
       id="vf-waitlist"
       style={{
         background: GS.accent,
-        padding: '112px 80px',
+        padding: '88px clamp(24px, 5vw, 80px)',
         position: 'relative',
         overflow: 'hidden',
       }}
     >
-      {/* background shapes */}
-      <div
-        aria-hidden
-        style={{
-          pointerEvents: 'none',
-          position: 'absolute',
-          top: -128,
-          right: -128,
-          width: 500,
-          height: 500,
-          borderRadius: '50%',
-          background: GS.secondary,
-          opacity: 0.04,
-        }}
-      />
-      <div
-        aria-hidden
-        style={{
-          pointerEvents: 'none',
-          position: 'absolute',
-          bottom: -96,
-          left: -96,
-          width: 288,
-          height: 288,
-          borderRadius: '50%',
-          background: GS.primary,
-          opacity: 0.06,
-        }}
-      />
-
       <div style={{ maxWidth: 560, margin: '0 auto', textAlign: 'center', position: 'relative', zIndex: 1 }}>
-        <div
-          style={{
-            fontFamily: "'IBM Plex Mono', monospace",
-            fontSize: 11,
-            letterSpacing: '0.2em',
-            textTransform: 'uppercase',
-            color: GS.primary,
-            fontWeight: 700,
-            marginBottom: 12,
-          }}
-        >
-          From the Shelf
-        </div>
-
         <h2
           style={{
             fontFamily: "'Outfit', sans-serif",
@@ -215,7 +171,6 @@ const NewsletterSection = () => {
                 fontSize: 14,
                 fontWeight: 700,
                 cursor: status === 'loading' ? 'wait' : 'pointer',
-                boxShadow: '0 4px 14px rgba(4,52,44,0.2)',
                 opacity: status === 'loading' ? 0.5 : 1,
               }}
             >

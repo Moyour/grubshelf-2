@@ -3,10 +3,10 @@ const Footer = () => {
     <footer style={{
       background: '#021f1a',
       color: 'rgba(225,245,238,0.5)',
-      padding: '64px 80px 40px',
+      padding: '64px clamp(24px, 5vw, 80px) 40px',
       borderTop: '1px solid rgba(225,245,238,0.08)'
     }}>
-      <div style={{
+      <div className="site-footer-grid" style={{
         maxWidth: 1240, margin: '0 auto',
         display: 'grid', gridTemplateColumns: '2fr 1fr 1fr', gap: 60,
         marginBottom: 56
@@ -26,6 +26,7 @@ const Footer = () => {
         </div>
         <FooterCol title="Product" links={[
           { label: 'Features', href: '#vf-features' },
+          { label: 'Pricing', href: '#pricing' },
           { label: 'FAQ', href: '#v5-faq' },
           { label: 'Join the Waiting List', href: '#vf-waitlist' },
         ]} />

@@ -4,7 +4,7 @@ import { useState } from "react";
 
 import { MARKETING_FAQS } from "@/lib/marketing-faqs";
 
-import { FONT_OUTFIT } from "./tokens";
+import { FONT_OUTFIT, SECTION_PAD_X } from "./tokens";
 
 export function FaqSection() {
   const [open, setOpen] = useState<number>(0);
@@ -14,11 +14,11 @@ export function FaqSection() {
       id="v5-faq"
       style={{
         background: "#faeeda",
-        padding: "160px 80px",
+        padding: `96px ${SECTION_PAD_X}`,
       }}
     >
       <div style={{ maxWidth: 880, margin: "0 auto" }}>
-        <div style={{ textAlign: "center", marginBottom: 64 }}>
+        <div style={{ textAlign: "center", marginBottom: 40 }}>
           <h2
             style={{
               fontFamily: FONT_OUTFIT,

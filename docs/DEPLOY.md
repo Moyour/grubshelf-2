@@ -32,7 +32,15 @@
 
 ## Smoke test after deploy
 
-- Newsletter signup on `/#vf-waitlist`
+- Homepage sections: hero, story, features (`#vf-features`), pricing (`#pricing`), FAQ (`#v5-faq`), waitlist (`#vf-waitlist`)
+- Top nav links scroll to the correct anchors; mobile layout stacks pricing cards and story column
+- Newsletter signup on `/#vf-waitlist` returns success (requires `BUTTONDOWN_API_KEY`)
 - `/privacy` and `/terms` load
 - Unknown path shows custom 404
 - `curl -I https://grubshelf.app/og.png` — file size under ~200 KB
+- Optional: confirm Plausible events when `NEXT_PUBLIC_PLAUSIBLE_DOMAIN` is set
+
+## Production notes
+
+- **Deploy target:** Next.js app only (`npm run build`). The `GrubShelf Landing Page.html` + `section-*.jsx` files are a local design preview, not served in production.
+- **Content source of truth:** `src/lib/marketing-faqs.ts`, `src/lib/marketing-pricing-tiers.ts`, `src/lib/marketing-nav.ts` — keep static `.jsx` in sync when changing copy.

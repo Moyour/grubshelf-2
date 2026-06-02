@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>grubshelf — pricing A vs B</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&family=Patrick+Hand&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body { font-family: 'Outfit', sans-serif; background: #1a1a18; color: #e1f5ee; }
+  button { box-shadow: none; }
+  .compare-nav {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(26,26,24,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(225,245,238,0.1);
+    padding: 16px 32px;
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 16px;
+  }
+  .compare-nav a { color: #e8a020; text-decoration: none; font-size: 14px; font-weight: 600; }
+  .compare-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase;
+    color: rgba(225,245,238,0.5);
+  }
+  .design-tag {
+    display: inline-block;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase;
+    background: #e8a020; color: #412402;
+    padding: 6px 12px; border-radius: 4px; font-weight: 600;
+    margin: 0 32px 0;
+  }
+</style>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" crossorigin="anonymous"></script>
+</head>
+<body>
+<nav class="compare-nav">
+  <span class="compare-label">Pricing variants</span>
+  <a href="GrubShelf%20Landing%20Page.html">← Landing page (Design A live)</a>
+</nav>
+
+<p class="design-tag">Design A · fridge-list papers (live on site)</p>
+<div id="mount-a"></div>
+
+<p class="design-tag">Design B · comparison panel</p>
+<div id="mount-b"></div>
+
+<script type="text/babel" src="section-pricing.jsx"></script>
+<script type="text/babel" src="section-pricing-b.jsx"></script>
+<script type="text/babel">
+  ReactDOM.createRoot(document.getElementById('mount-a')).render(<PricingSection />);
+  ReactDOM.createRoot(document.getElementById('mount-b')).render(<PricingSectionB />);
+</script>
+</body>
+</html>

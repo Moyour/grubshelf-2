@@ -70,9 +70,9 @@ const HeroAFull = () => {
         }} />
 
         {/* Top nav */}
-        <div style={{
+        <div className="hero-nav" style={{
           position: 'absolute', top: 0, left: 0, right: 0, zIndex: 50,
-          padding: '24px 56px',
+          padding: '24px clamp(24px, 5vw, 56px)',
           display: 'flex', alignItems: 'center', justifyContent: 'space-between'
         }}>
           <a
@@ -87,9 +87,15 @@ const HeroAFull = () => {
               style={{ height: 28, width: 'auto', display: 'block' }}
             />
           </a>
-          <div style={{ display: 'flex', gap: 32, alignItems: 'center' }}>
+          <div className="hero-nav-links" style={{ display: 'flex', gap: 32, alignItems: 'center' }}>
             <a href="#vf-features" style={{ color: 'rgba(225,245,238,0.65)', fontSize: 14, textDecoration: 'none' }}>Features</a>
+            <a href="#pricing" style={{ color: 'rgba(225,245,238,0.65)', fontSize: 14, textDecoration: 'none' }}>Pricing</a>
             <a href="#v5-faq" style={{ color: 'rgba(225,245,238,0.65)', fontSize: 14, textDecoration: 'none' }}>FAQ</a>
+            <a href="#vf-waitlist" style={{
+              background: '#e8a020', color: '#412402',
+              padding: '10px 20px', borderRadius: 999,
+              fontSize: 13, fontWeight: 700, textDecoration: 'none'
+            }}>Join the Waiting List</a>
           </div>
         </div>
 

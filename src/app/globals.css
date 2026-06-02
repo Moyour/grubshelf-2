@@ -12,6 +12,58 @@ body {
 }
 ::selection { background: #e8a020; color: #412402; }
 a { color: inherit; }
+button {
+  box-shadow: none;
+}
+
+@media (max-width: 720px) {
+  .site-header {
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+  .site-header nav {
+    width: 100%;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 10px 14px;
+  }
+  .site-header nav a:last-child {
+    padding: 8px 14px;
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 900px) {
+  .pricing-cards {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    padding-top: 0 !important;
+  }
+  .pricing-cards article {
+    max-width: none !important;
+    transform: none !important;
+  }
+  .story-layout {
+    grid-template-columns: 1fr !important;
+    gap: 40px !important;
+  }
+  .story-layout .story-sticky {
+    position: static !important;
+  }
+  .site-footer-grid {
+    grid-template-columns: 1fr !important;
+    gap: 32px !important;
+  }
+  .hero-nav {
+    flex-wrap: wrap;
+    gap: 10px 14px !important;
+    justify-content: flex-end;
+  }
+  .hero-nav a:last-child {
+    padding: 8px 14px !important;
+    font-size: 12px !important;
+  }
+}
 
 @keyframes heroReveal12 {
   from { opacity: 0; transform: translateY(12px); }

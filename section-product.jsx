@@ -7,7 +7,7 @@ const ProductSection = () => {
       {/* Section header */}
       <section id="vf-features" style={{
         background: '#04342c', color: '#e1f5ee',
-        padding: '120px 80px 80px',
+        padding: '96px clamp(24px, 5vw, 80px) 64px',
         textAlign: 'center'
       }}>
         <div style={{
@@ -94,7 +94,7 @@ const FeatureBlock = ({ n, title, body, bullets, bgColor, textColor, visual, sid
   return (
     <section ref={ref} style={{
       background: bgColor, color: textColor,
-      padding: '120px 80px'
+      padding: '80px 80px'
     }}>
       <div style={{
         maxWidth: 1240, margin: '0 auto',

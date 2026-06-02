@@ -20,11 +20,11 @@ const SavingsSection = () => {
   return (
     <section ref={ref} style={{
       background: '#021f1a', color: '#e1f5ee',
-      padding: '160px 80px',
+      padding: '96px clamp(24px, 5vw, 80px)',
       position: 'relative', overflow: 'hidden'
     }}>
       <div style={{ maxWidth: 1240, margin: '0 auto', position: 'relative' }}>
-        <div style={{ textAlign: 'center', marginBottom: 100 }}>
+        <div style={{ textAlign: 'center', marginBottom: 56 }}>
           <div style={{
             fontFamily: "'IBM Plex Mono', monospace",
             fontSize: 11, letterSpacing: '0.28em', textTransform: 'uppercase',

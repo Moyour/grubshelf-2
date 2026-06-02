@@ -30,7 +30,7 @@ const TestimonialsSection = () => {
   return (
     <section style={{
       background: '#faeeda',
-      padding: '160px 80px',
+      padding: '96px clamp(24px, 5vw, 80px)',
       position: 'relative', overflow: 'hidden'
     }}>
       <div style={{
@@ -40,7 +40,7 @@ const TestimonialsSection = () => {
       }} />
 
       <div style={{ maxWidth: 1240, margin: '0 auto', position: 'relative' }}>
-        <div style={{ marginBottom: 80, textAlign: 'center' }}>
+        <div style={{ marginBottom: 48, textAlign: 'center' }}>
           <div style={{
             fontFamily: "'IBM Plex Mono', monospace",
             fontSize: 11, letterSpacing: '0.28em', textTransform: 'uppercase',

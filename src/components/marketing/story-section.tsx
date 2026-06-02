@@ -2,7 +2,7 @@
 
 import { ReactNode, useEffect, useRef, useState } from "react";
 
-import { FONT_HAND, FONT_MONO, FONT_OUTFIT, NOISE_BG_URL } from "./tokens";
+import { FONT_HAND, FONT_MONO, FONT_OUTFIT, NOISE_BG_URL, SECTION_PAD_X } from "./tokens";
 
 type BeatVisualKind =
   | "paper-blank"
@@ -56,7 +56,7 @@ export function StorySection() {
     <section
       style={{
         background: "#faeeda",
-        padding: "160px 80px",
+        padding: `96px ${SECTION_PAD_X}`,
         position: "relative",
         overflow: "hidden",
       }}
@@ -73,6 +73,7 @@ export function StorySection() {
       />
 
       <div
+        className="story-layout"
         style={{
           maxWidth: 1240,
           margin: "0 auto",
@@ -81,7 +82,7 @@ export function StorySection() {
           gap: 80,
         }}
       >
-        <div style={{ position: "sticky", top: 80, alignSelf: "start" }}>
+        <div className="story-sticky" style={{ position: "sticky", top: 80, alignSelf: "start" }}>
           <h2
             style={{
               fontFamily: FONT_OUTFIT,
@@ -112,7 +113,7 @@ export function StorySection() {
           </p>
         </div>
 
-        <div style={{ display: "flex", flexDirection: "column", gap: 80 }}>
+        <div style={{ display: "flex", flexDirection: "column", gap: 56 }}>
           {BEATS.map((beat, i) => (
             <BeatRow key={i} {...beat} />
           ))}

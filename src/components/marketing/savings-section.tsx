@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 
-import { FONT_MONO, FONT_OUTFIT } from "./tokens";
+import { FONT_MONO, FONT_OUTFIT, SECTION_PAD_X } from "./tokens";
 
 const STATS = [
   {
@@ -43,13 +43,13 @@ export function SavingsSection() {
       style={{
         background: "#021f1a",
         color: "#e1f5ee",
-        padding: "160px 80px",
+        padding: `96px ${SECTION_PAD_X}`,
         position: "relative",
         overflow: "hidden",
       }}
     >
       <div style={{ maxWidth: 1240, margin: "0 auto", position: "relative" }}>
-        <div style={{ textAlign: "center", marginBottom: 100 }}>
+        <div style={{ textAlign: "center", marginBottom: 56 }}>
           <h2
             style={{
               fontFamily: FONT_OUTFIT,

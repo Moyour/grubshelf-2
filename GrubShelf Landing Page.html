@@ -4,15 +4,29 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>grubshelf — the list on the fridge follows you</title>
+<meta name="description" content="Track your pantry, expiry, and shopping list in one place. Less waste, fewer surprises — and the cilantro you forgot about, rescued before it goes blue.">
+<meta name="theme-color" content="#04342c">
+<link rel="canonical" href="https://grubshelf.app/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&family=Patrick+Hand&display=swap" rel="stylesheet">
 <style>
   * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
   html, body { margin: 0; padding: 0; }
   body { font-family: 'Outfit', sans-serif; background: #04342c; color: #e1f5ee; }
   ::selection { background: #e8a020; color: #412402; }
   a { color: inherit; }
+  button { box-shadow: none; }
+  @media (max-width: 900px) {
+    .pricing-cards { flex-direction: column !important; align-items: stretch !important; padding-top: 0 !important; }
+    .pricing-cards article { max-width: none !important; transform: none !important; }
+    .story-layout { grid-template-columns: 1fr !important; gap: 40px !important; }
+    .story-layout .story-sticky { position: static !important; }
+    .site-footer-grid { grid-template-columns: 1fr !important; gap: 32px !important; }
+    .hero-nav { flex-wrap: wrap; gap: 10px 14px !important; justify-content: flex-end; }
+    .hero-nav a:last-child { padding: 8px 14px !important; font-size: 12px !important; }
+  }
 </style>
 <script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
 <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
@@ -25,8 +39,8 @@
 <script type="text/babel" src="section-product.jsx"></script>
 <script type="text/babel" src="section-savings.jsx"></script>
 <script type="text/babel" src="section-testimonials.jsx"></script>
-<script type="text/babel" src="section-pricing.jsx"></script>
-<script type="text/babel" src="section-faq.jsx"></script>
+<script type="text/babel" src="section-pricing.jsx?v=6"></script>
+<script type="text/babel" src="section-faq.jsx?v=2"></script>
 <script type="text/babel" src="section-newsletter.jsx"></script>
 <script type="text/babel" src="section-cta-footer.jsx"></script>
 <script type="text/babel">
@@ -37,6 +51,7 @@
       <ProductSection />
       <SavingsSection />
       <TestimonialsSection />
+      <PricingSection />
       <FAQSection />
       <NewsletterSection />
       <Footer />

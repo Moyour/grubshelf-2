@@ -23,19 +23,19 @@ export const MARKETING_FAQS: MarketingFaq[] = [
   },
   {
     q: "How does family sharing work?",
-    a: "Pantry, shopping list, meals, and history sync across your household — up to five people on Household. When your partner adds milk at the store, you see it. The two-buying-the-same-milk problem is the easiest one we solve.",
+    a: "Pantry, shopping list, meals, and history sync across your household. Free is a shared pantry for two; Premium adds unlimited members. When your partner adds milk at the store, you see it. The two-buying-the-same-milk problem is the easiest one we solve.",
   },
   {
     q: "What platforms is GrubShelf on?",
-    a: "iOS first. We're building for iPhone and iPad. Android and web are on the roadmap — sign up for From the Shelf and you'll hear when they're ready.",
+    a: "iOS first — iPhone and iPad. Download free on the App Store today. Android and web are on the roadmap; join the waiting list below for updates.",
   },
   {
     q: "When can I get the app?",
-    a: "GrubShelf is in early access. Subscribe to From the Shelf on this page — we'll email you first when a spot opens.",
+    a: "Download GrubShelf on the App Store. Join the waiting list on this page if you want launch updates, tips, and early feature news.",
   },
   {
     q: "How much does it cost?",
-    a: "The newsletter is free. The app is free during early access. We'll be upfront before anything paid ships.",
+    a: "Free is $0 — shared pantry for two, up to 75 items, 2 shopping lists, and 20 barcode scans per month, plus 7-day insights, one household budget, expiry reminders, and email support. Premium is $4.99/month or $49.99/year (save ~17%) with unlimited members, items, lists, and scans, plus full analytics, exports, and priority support. Download on the App Store; Premium is subscribed inside the app.",
   },
 ];
 

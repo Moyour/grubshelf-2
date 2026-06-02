@@ -2,7 +2,7 @@
 
 import { ReactNode, useEffect, useRef, useState } from "react";
 
-import { FONT_HAND, FONT_MONO, FONT_OUTFIT } from "./tokens";
+import { FONT_HAND, FONT_MONO, FONT_OUTFIT, SECTION_PAD_X } from "./tokens";
 
 type Side = "left" | "right";
 
@@ -25,7 +25,7 @@ export function ProductSection() {
         style={{
           background: "#04342c",
           color: "#e1f5ee",
-          padding: "120px 80px 80px",
+          padding: `96px ${SECTION_PAD_X} 64px`,
           textAlign: "center",
         }}
       >
@@ -141,7 +141,7 @@ function FeatureBlock({
       style={{
         background: bgColor,
         color: textColor,
-        padding: "120px 80px",
+        padding: `80px ${SECTION_PAD_X}`,
       }}
     >
       <div

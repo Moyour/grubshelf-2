@@ -1,5 +1,11 @@
 import Link from "next/link";
 
+import {
+  MARKETING_NAV_LINKS,
+  MARKETING_WAITLIST_HREF,
+  MARKETING_WAITLIST_LABEL,
+} from "@/lib/marketing-nav";
+import { MarketingWordmark } from "@/components/marketing/marketing-wordmark";
 import { FONT_OUTFIT } from "@/components/marketing/tokens";
 
 export default function NotFound() {
@@ -18,12 +24,12 @@ export default function NotFound() {
         fontFamily: FONT_OUTFIT,
       }}
     >
-      <Link href="/" aria-label="grubshelf home">
-        <img
-          src="/brand/wordmark/grubshelf-wordmark-mint-on-dark.svg"
-          alt="grubshelf"
-          style={{ height: 32, width: "auto", marginBottom: 40 }}
-        />
+      <Link
+        href="/"
+        aria-label="grubshelf home"
+        style={{ display: "block", marginBottom: 40 }}
+      >
+        <MarketingWordmark height={32} />
       </Link>
       <h1
         style={{
@@ -55,9 +61,12 @@ export default function NotFound() {
         }}
       >
         <NavLink href="/">Home</NavLink>
-        <NavLink href="/#vf-features">Features</NavLink>
-        <NavLink href="/#v5-faq">FAQ</NavLink>
-        <NavLink href="/#vf-waitlist">From the Shelf</NavLink>
+        {MARKETING_NAV_LINKS.map((link) => (
+          <NavLink key={link.href} href={link.href}>
+            {link.label}
+          </NavLink>
+        ))}
+        <NavLink href={MARKETING_WAITLIST_HREF}>{MARKETING_WAITLIST_LABEL}</NavLink>
       </nav>
     </div>
   );

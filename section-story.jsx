@@ -5,7 +5,7 @@ const StorySection = () => {
   return (
     <section style={{
       background: '#faeeda',
-      padding: '160px 80px',
+      padding: '96px clamp(24px, 5vw, 80px)',
       position: 'relative',
       overflow: 'hidden'
     }}>
@@ -16,12 +16,12 @@ const StorySection = () => {
         opacity: 0.06, mixBlendMode: 'multiply', pointerEvents: 'none'
       }} />
 
-      <div style={{
+      <div className="story-layout" style={{
         maxWidth: 1240, margin: '0 auto',
         display: 'grid', gridTemplateColumns: '280px 1fr', gap: 80
       }}>
         {/* Sticky section label */}
-        <div style={{
+        <div className="story-sticky" style={{
           position: 'sticky', top: 80, alignSelf: 'start'
         }}>
           <div style={{
@@ -44,7 +44,7 @@ const StorySection = () => {
         </div>
 
         {/* Beats */}
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 80 }}>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 56 }}>
           {beats.map((beat, i) =>
           <Beat key={i} {...beat} />
           )}

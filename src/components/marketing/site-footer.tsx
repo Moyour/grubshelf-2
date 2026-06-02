@@ -1,14 +1,10 @@
 import Link from "next/link";
 
-import { FONT_MONO, FONT_OUTFIT } from "./tokens";
+import { MARKETING_FOOTER_PRODUCT_LINKS } from "@/lib/marketing-nav";
+
+import { FONT_MONO, FONT_OUTFIT, SECTION_PAD_X } from "./tokens";
 
 type FooterLink = { label: string; href: string };
-
-const PRODUCT_LINKS: FooterLink[] = [
-  { label: "Features", href: "/#vf-features" },
-  { label: "FAQ", href: "/#v5-faq" },
-  { label: "From the Shelf", href: "/#vf-waitlist" },
-];
 
 const LEGAL_LINKS: FooterLink[] = [
   { label: "Privacy", href: "/privacy" },
@@ -21,11 +17,12 @@ export function SiteFooter() {
       style={{
         background: "#021f1a",
         color: "rgba(225,245,238,0.5)",
-        padding: "64px 80px 40px",
+        padding: `64px ${SECTION_PAD_X} 40px`,
         borderTop: "1px solid rgba(225,245,238,0.08)",
       }}
     >
       <div
+        className="site-footer-grid"
         style={{
           maxWidth: 1240,
           margin: "0 auto",
@@ -61,7 +58,7 @@ export function SiteFooter() {
             A quieter way through the store.
           </p>
         </div>
-        <FooterCol title="Product" links={PRODUCT_LINKS} />
+        <FooterCol title="Product" links={MARKETING_FOOTER_PRODUCT_LINKS} />
         <FooterCol title="Legal" links={LEGAL_LINKS} />
       </div>
 

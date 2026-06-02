@@ -2,7 +2,15 @@
 
 import { useEffect, useRef, useState } from "react";
 
-import { FONT_HAND, FONT_MONO, FONT_OUTFIT, NOISE_BG_URL } from "./tokens";
+import {
+  MARKETING_NAV_LINKS,
+  MARKETING_WAITLIST_HREF,
+  MARKETING_WAITLIST_LABEL,
+} from "@/lib/marketing-nav";
+
+import { MarketingWordmark } from "./marketing-wordmark";
+import { marketingNavCtaStyle, marketingNavLinkStyle } from "./nav-link-styles";
+import { FONT_HAND, FONT_MONO, FONT_OUTFIT, NOISE_BG_URL, SECTION_PAD_X } from "./tokens";
 
 type Tone = "good" | "warn" | "bad";
 
@@ -79,11 +87,58 @@ export function HeroSection() {
           }}
         />
 
+        <div
+          className="hero-nav"
+          style={{
+            position: "absolute",
+            top: 0,
+            left: 0,
+            right: 0,
+            zIndex: 50,
+            padding: `24px ${SECTION_PAD_X}`,
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "space-between",
+          }}
+        >
+          <a
+            href="#"
+            onClick={(e) => {
+              e.preventDefault();
+              window.scrollTo({ top: 0, behavior: "smooth" });
+            }}
+            style={{ display: "flex", alignItems: "center", textDecoration: "none" }}
+            aria-label="grubshelf home"
+          >
+            <MarketingWordmark />
+          </a>
+          <nav
+            className="hero-nav-links"
+            style={{ display: "flex", gap: 32, alignItems: "center" }}
+          >
+            {MARKETING_NAV_LINKS.map((link) => (
+              <a
+                key={link.href}
+                href={link.href}
+                style={{ ...marketingNavLinkStyle, fontFamily: FONT_OUTFIT }}
+              >
+                {link.label}
+              </a>
+            ))}
+            <a
+              href={MARKETING_WAITLIST_HREF}
+              style={{ ...marketingNavCtaStyle, fontFamily: FONT_OUTFIT }}
+            >
+              {MARKETING_WAITLIST_LABEL}
+            </a>
+          </nav>
+        </div>
+
         {/* Headline column */}
         <div
           style={{
             position: "absolute",
-            left: 80,
+            left: SECTION_PAD_X,
             top: "50%",
             transform: "translateY(-50%)",
             maxWidth: 540,
@@ -182,7 +237,7 @@ export function HeroSection() {
                 textDecoration: "none",
               }}
             >
-              Get From the Shelf
+              {MARKETING_WAITLIST_LABEL}
               <span style={{ fontSize: 16 }}>→</span>
             </a>
             <a

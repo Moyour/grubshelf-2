@@ -1,174 +1,202 @@
-// Pricing — 2-tier card layout, on cream
-const PricingSection = () => {
-  const tiers = [
-  {
-    name: 'Free',
-    price: '$0',
-    sub: 'forever',
-    blurb: 'The core loop. Pantry, list, expiry tracking. Enough to break the cycle.',
-    features: [
-    'Up to 50 pantry items',
-    'Shopping list with aisle sort',
-    'Expiry reminders',
-    'One device'],
+// Pricing Design A — fridge-list paper cards (live)
+const RULED = 'repeating-linear-gradient(0deg, transparent, transparent 27px, rgba(4,52,44,0.07) 27px, rgba(4,52,44,0.07) 28px)';
+const RULED_DARK = 'repeating-linear-gradient(0deg, transparent, transparent 27px, rgba(225,245,238,0.08) 27px, rgba(225,245,238,0.08) 28px)';
 
-    cta: 'Start free',
-    ctaStyle: 'secondary',
-    highlighted: false
-  },
-  {
-    name: 'Household',
-    price: '$4',
-    sub: 'per month · or $36/yr',
-    blurb: "Everything, plus the bits that make it actually live in your home.",
-    features: [
-    'Unlimited pantry',
-    'Family sharing (up to 5 people)',
-    'Receipt scanning',
-    'Meal recommendations from expiring items',
-    'Recipe library + meal planning',
-    'Priority support'],
-
-    cta: 'Try free for 14 days',
-    ctaStyle: 'primary',
-    highlighted: true,
-    tag: 'most popular'
-  }];
-
-
-  return (
-    <section style={{
-      background: '#fff8eb',
-      padding: '160px 80px',
-      position: 'relative'
-    }}>
-      <div style={{ maxWidth: 1100, margin: '0 auto' }}>
-        <div style={{ textAlign: 'center', marginBottom: 80 }}>
-          <div style={{
-            fontFamily: "'IBM Plex Mono', monospace",
-            fontSize: 11, letterSpacing: '0.28em', textTransform: 'uppercase',
-            color: '#ba7517', marginBottom: 20
-          }}>
-</div>
-          <h2 style={{ fontFamily: "'Outfit', sans-serif",
-              fontSize: 52, fontWeight: 700, lineHeight: 1.05, letterSpacing: '-0.03em',
-              color: '#04342c', margin: 0, marginBottom: 16
-            }}>Two ways in.</h2>
-          <p style={{
-            fontSize: 17, lineHeight: 1.6, color: '#5f5e5a',
-            maxWidth: 540, marginLeft: 'auto', marginRight: 'auto'
-          }}>
-            The free tier is real. We use it ourselves. Upgrade when you want it everywhere — not before.
-          </p>
-        </div>
-
-        <div style={{
-          display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: 24
-        }}>
-          {tiers.map((tier, i) =>
-          <PricingCard key={i} {...tier} />
-          )}
-        </div>
-
-        <p style={{
-          textAlign: 'center', marginTop: 32,
-          fontSize: 14, color: '#5f5e5a',
-          fontFamily: "'Outfit', sans-serif"
-        }}>
-          Cancel anytime. No "we're sorry to see you go" emails. Promise.
-        </p>
-      </div>
-    </section>);
-
+const FREE_TIER = {
+  name: 'Free',
+  price: '$0',
+  sub: 'forever — no credit card',
+  features: [
+    'Shared pantry for two',
+    'Up to 75 pantry items',
+    '2 shopping lists',
+    '20 barcode scans per month',
+    '7-day insights and one household budget',
+    'Expiry reminders and email support'
+  ],
+  cta: 'Download on the App Store',
+  ctaStyle: 'secondary'
 };
 
-const PricingCard = ({ name, price, sub, blurb, features, cta, ctaStyle, highlighted, tag }) => {
+const PREMIUM_TIER = {
+  name: 'Premium',
+  price: '$4.99',
+  sub: 'per month',
+  yearlyNote: 'or $49.99/year — save ~17%',
+  features: [
+    'All Free features',
+    'Unlimited members, items, lists, and scans',
+    'Full analytics, custom categories, and storage locations',
+    'Item photos, bulk operations, and per-category budgets',
+    'PDF/Excel exports, priority support, and early access to new features'
+  ],
+  cta: 'Download on the App Store',
+  ctaStyle: 'primary',
+  tag: 'most popular'
+};
+
+const PaperTierCard = ({ tier, variant, rotation, lift }) => {
+  const dark = variant === 'dark';
+
   return (
+  <article style={{
+    position: 'relative',
+    flex: '1 1 340px',
+    maxWidth: 400,
+    transform: `rotate(${rotation}deg)${lift ? ' translateY(-28px)' : ''}`
+  }}>
+    {tier.tag &&
     <div style={{
-      background: highlighted ? '#04342c' : '#faeeda',
-      color: highlighted ? '#e1f5ee' : '#04342c',
-      borderRadius: 18,
-      padding: 40,
-      border: highlighted ? 'none' : '1px solid #e8d8b8',
+      position: 'absolute', top: -14, right: 20, zIndex: 2,
+      fontFamily: "'Patrick Hand', cursive", fontSize: 18,
+      color: '#412402', background: '#e8a020',
+      padding: '4px 14px 6px', borderRadius: 4,
+      transform: 'rotate(6deg)',
+      boxShadow: '2px 3px 0 rgba(4,52,44,0.12)'
+    }}>{tier.tag}</div>
+    }
+
+    <div aria-hidden style={{
+      position: 'absolute', top: -10, left: '50%',
+      transform: 'translateX(-50%) rotate(-1deg)',
+      width: 72, height: 24,
+      background: dark ? 'rgba(232,160,32,0.55)' : 'rgba(232,160,32,0.45)',
+      borderRadius: 2, zIndex: 1
+    }} />
+
+    <div style={{
       position: 'relative',
-      boxShadow: highlighted ?
-      '0 30px 60px rgba(4,52,44,0.25), 0 0 0 1px rgba(232,160,32,0.2)' :
-      '0 4px 12px rgba(4,52,44,0.04)'
+      background: dark ? '#04342c' : '#fff8eb',
+      color: dark ? '#e1f5ee' : '#04342c',
+      borderRadius: 6,
+      border: dark ? 'none' : '1px solid #e8d8b8',
+      padding: '44px 32px 36px',
+      minHeight: lift ? 520 : 480,
+      display: 'flex', flexDirection: 'column',
+      backgroundImage: dark ? RULED_DARK : RULED,
+      boxShadow: dark ?
+        '0 28px 56px rgba(4,52,44,0.35), 4px 8px 0 rgba(232,160,32,0.15)' :
+        '0 16px 40px rgba(4,52,44,0.1), 2px 4px 0 rgba(4,52,44,0.04)'
     }}>
-      {tag &&
-      <div style={{
-        position: 'absolute', top: -12, right: 24,
-        fontFamily: "'IBM Plex Mono', monospace", fontSize: 10,
-        letterSpacing: '0.2em', textTransform: 'uppercase',
-        background: '#e8a020', color: '#412402',
-        padding: '6px 14px', borderRadius: 999, fontWeight: 600
-      }}>{tag}</div>
-      }
-      <div style={{
-        fontFamily: "'IBM Plex Mono', monospace", fontSize: 11,
-        letterSpacing: '0.28em', textTransform: 'uppercase',
-        color: highlighted ? '#e8a020' : '#ba7517',
-        marginBottom: 12, fontWeight: 600
-      }}>{name}</div>
-      <div style={{ display: 'flex', alignItems: 'baseline', gap: 8, marginBottom: 8 }}>
-        <span style={{
-          fontFamily: "'Outfit', sans-serif", fontSize: 56, fontWeight: 700,
-          letterSpacing: '-0.04em', lineHeight: 1
-        }}>{price}</span>
-        <span style={{
-          fontFamily: "'Outfit', sans-serif", fontSize: 14,
-          color: highlighted ? 'rgba(225,245,238,0.6)' : '#5f5e5a'
-        }}>{sub}</span>
-      </div>
+      <div aria-hidden style={{
+        position: 'absolute', left: 28, top: 36, bottom: 36, width: 1,
+        background: dark ? 'rgba(163,45,45,0.35)' : 'rgba(163,45,45,0.25)'
+      }} />
+
       <p style={{
-        fontSize: 15, lineHeight: 1.6,
-        color: highlighted ? 'rgba(225,245,238,0.7)' : '#5f5e5a',
-        marginBottom: 28, marginTop: 12
-      }}>{blurb}</p>
+        fontFamily: "'Patrick Hand', cursive", fontSize: 28,
+        margin: '0 0 20px 12px',
+        color: dark ? '#e8a020' : '#04342c',
+        lineHeight: 1.1
+      }}>{tier.name} list</p>
+
+      <div style={{
+        display: 'flex', alignItems: 'flex-start', gap: 14,
+        marginLeft: 12, marginBottom: 24, flexWrap: 'wrap'
+      }}>
+        <span style={{
+          fontFamily: "'Outfit', sans-serif", fontSize: 52, fontWeight: 800,
+          letterSpacing: '-0.04em', lineHeight: 1, flexShrink: 0
+        }}>{tier.price}</span>
+        {(tier.sub || tier.yearlyNote) &&
+        <div style={{ paddingTop: 8, minWidth: 0 }}>
+          {tier.sub &&
+          <div style={{
+            fontFamily: "'Outfit', sans-serif", fontSize: 14, lineHeight: 1.4,
+            color: dark ? 'rgba(225,245,238,0.65)' : '#5f5e5a'
+          }}>{tier.sub}</div>
+          }
+          {tier.yearlyNote &&
+          <div style={{
+            fontFamily: "'Outfit', sans-serif", fontSize: 13, lineHeight: 1.45,
+            color: '#e8a020', fontWeight: 600,
+            marginTop: tier.sub ? 4 : 0
+          }}>{tier.yearlyNote}</div>
+          }
+        </div>
+        }
+      </div>
 
       <ul style={{
-        listStyle: 'none', padding: 0, margin: 0,
-        display: 'flex', flexDirection: 'column', gap: 12,
-        marginBottom: 32
+        listStyle: 'none', padding: 0, margin: '0 0 28px 12px', flex: 1,
+        display: 'flex', flexDirection: 'column', gap: 16
       }}>
-        {features.map((f, i) =>
-        <li key={i} style={{
-          display: 'flex', alignItems: 'flex-start', gap: 12,
-          fontSize: 14,
-          color: highlighted ? 'rgba(225,245,238,0.85)' : '#1a1a18'
+        {tier.features.map((f, i) =>
+        <li key={f} style={{
+          display: 'flex', alignItems: 'flex-start', gap: 10,
+          fontFamily: "'Outfit', sans-serif", fontSize: 15, lineHeight: 1.5,
+          color: dark ? 'rgba(225,245,238,0.9)' : '#1a1a18'
         }}>
             <span style={{
-            flexShrink: 0, marginTop: 1,
-            width: 18, height: 18, borderRadius: 5,
-            background: highlighted ? 'rgba(29,158,117,0.25)' : 'rgba(29,158,117,0.15)',
-            color: '#1d9e75',
-            display: 'flex', alignItems: 'center', justifyContent: 'center',
-            fontSize: 11, fontWeight: 700
-          }}>✓</span>
+            fontFamily: "'IBM Plex Mono', monospace", fontSize: 11,
+            color: dark ? '#e8a020' : '#ba7517', flexShrink: 0, marginTop: 3, fontWeight: 600
+          }}>{String(i + 1).padStart(2, '0')}</span>
             {f}
           </li>
         )}
       </ul>
 
       <button style={{
-        width: '100%',
-        padding: '16px 24px',
-        borderRadius: 12, border: 'none',
-        cursor: 'pointer',
-        fontFamily: "'Outfit', sans-serif", fontWeight: 700, fontSize: 15,
-        background: ctaStyle === 'primary' ? '#e8a020' : 'transparent',
-        color: ctaStyle === 'primary' ? '#412402' : highlighted ? '#e1f5ee' : '#04342c',
-        boxShadow: ctaStyle === 'primary' ?
-        '0 12px 24px rgba(232,160,32,0.3)' :
-        'none',
-        border: ctaStyle === 'primary' ? 'none' :
-        `1.5px solid ${highlighted ? 'rgba(225,245,238,0.25)' : '#04342c'}`,
-        display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 10
+        marginLeft: 12, width: 'calc(100% - 12px)',
+        padding: '15px 20px', borderRadius: 10, cursor: 'pointer',
+        fontFamily: "'Outfit', sans-serif", fontWeight: 700, fontSize: 14,
+        background: tier.ctaStyle === 'primary' ? '#e8a020' : 'transparent',
+        color: tier.ctaStyle === 'primary' ? '#412402' : dark ? '#e1f5ee' : '#04342c',
+        border: tier.ctaStyle === 'primary' ? 'none' :
+          `1.5px solid ${dark ? 'rgba(225,245,238,0.3)' : '#04342c'}`,
+        display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8
       }}>
-        {cta} <span>→</span>
+        {tier.cta} <span aria-hidden>→</span>
       </button>
-    </div>);
-
+    </div>
+  </article>
+  );
 };
+
+const PricingSection = () => (
+  <section id="pricing" style={{
+    background: '#faeeda',
+    padding: '96px clamp(24px, 5vw, 80px)',
+    position: 'relative',
+    overflow: 'hidden'
+  }}>
+    <div aria-hidden style={{
+      position: 'absolute', top: '12%', left: '-8%',
+      width: 320, height: 320, borderRadius: '50%',
+      background: 'rgba(29,158,117,0.08)', pointerEvents: 'none'
+    }} />
+    <div aria-hidden style={{
+      position: 'absolute', bottom: '8%', right: '-6%',
+      width: 280, height: 280, borderRadius: '50%',
+      background: 'rgba(232,160,32,0.1)', pointerEvents: 'none'
+    }} />
+
+    <div style={{ maxWidth: 920, margin: '0 auto', position: 'relative' }}>
+      <div style={{ textAlign: 'center', marginBottom: 48 }}>
+        <h2 style={{
+          fontFamily: "'Outfit', sans-serif",
+          fontSize: 52, fontWeight: 700, lineHeight: 1.05, letterSpacing: '-0.03em',
+          color: '#04342c', margin: 0, maxWidth: 680, marginLeft: 'auto', marginRight: 'auto'
+        }}>
+          What it costs.
+        </h2>
+        <p style={{
+          fontSize: 17, lineHeight: 1.6, color: '#5f5e5a',
+          marginTop: 24, maxWidth: 540, marginLeft: 'auto', marginRight: 'auto'
+        }}>
+          Free on the App Store. Premium when your household needs the full shelf.
+        </p>
+      </div>
+
+      <div className="pricing-cards" style={{
+        display: 'flex', flexWrap: 'wrap', gap: 40,
+        alignItems: 'flex-end', justifyContent: 'center', paddingTop: 16
+      }}>
+        <PaperTierCard tier={FREE_TIER} variant="light" rotation={-2.5} />
+        <PaperTierCard tier={PREMIUM_TIER} variant="dark" lift rotation={2} />
+      </div>
+    </div>
+  </section>
+);
 
 window.PricingSection = PricingSection;

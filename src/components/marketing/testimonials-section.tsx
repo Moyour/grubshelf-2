@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 
-import { FONT_HAND, FONT_MONO, FONT_OUTFIT, NOISE_BG_URL } from "./tokens";
+import { FONT_HAND, FONT_MONO, FONT_OUTFIT, NOISE_BG_URL, SECTION_PAD_X } from "./tokens";
 
 type Quote = {
   text: string;
@@ -43,7 +43,7 @@ export function TestimonialsSection() {
     <section
       style={{
         background: "#faeeda",
-        padding: "160px 80px",
+        padding: `96px ${SECTION_PAD_X}`,
         position: "relative",
         overflow: "hidden",
       }}
@@ -60,7 +60,7 @@ export function TestimonialsSection() {
       />
 
       <div style={{ maxWidth: 1240, margin: "0 auto", position: "relative" }}>
-        <div style={{ marginBottom: 80, textAlign: "center" }}>
+        <div style={{ marginBottom: 48, textAlign: "center" }}>
           <h2
             style={{
               fontFamily: FONT_OUTFIT,

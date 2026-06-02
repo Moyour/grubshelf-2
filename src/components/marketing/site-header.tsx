@@ -1,19 +1,23 @@
 import Link from "next/link";
 
-import { FONT_OUTFIT } from "./tokens";
+import {
+  MARKETING_NAV_LINKS,
+  MARKETING_WAITLIST_HREF,
+  MARKETING_WAITLIST_LABEL,
+} from "@/lib/marketing-nav";
 
-const NAV_LINKS = [
-  { label: "Features", href: "/#vf-features" },
-  { label: "FAQ", href: "/#v5-faq" },
-];
+import { MarketingWordmark } from "./marketing-wordmark";
+import { marketingNavCtaStyle, marketingNavLinkStyle } from "./nav-link-styles";
+import { FONT_OUTFIT, SECTION_PAD_X } from "./tokens";
 
 export function SiteHeader() {
   return (
     <header
+      className="site-header"
       style={{
         background: "#04342c",
         borderBottom: "1px solid rgba(225,245,238,0.08)",
-        padding: "20px 56px",
+        padding: `20px ${SECTION_PAD_X}`,
         display: "flex",
         alignItems: "center",
         justifyContent: "space-between",
@@ -28,41 +32,23 @@ export function SiteHeader() {
         }}
         aria-label="grubshelf home"
       >
-        <img
-          src="/brand/wordmark/grubshelf-wordmark-mint-on-dark.svg"
-          alt="grubshelf"
-          style={{ height: 28, width: "auto", display: "block" }}
-        />
+        <MarketingWordmark />
       </Link>
       <nav style={{ display: "flex", gap: 28, alignItems: "center" }}>
-        {NAV_LINKS.map((link) => (
+        {MARKETING_NAV_LINKS.map((link) => (
           <Link
             key={link.href}
             href={link.href}
-            style={{
-              color: "rgba(225,245,238,0.65)",
-              fontSize: 14,
-              textDecoration: "none",
-              fontFamily: FONT_OUTFIT,
-            }}
+            style={{ ...marketingNavLinkStyle, fontFamily: FONT_OUTFIT }}
           >
             {link.label}
           </Link>
         ))}
         <Link
-          href="/#vf-waitlist"
-          style={{
-            background: "#e8a020",
-            color: "#412402",
-            padding: "10px 20px",
-            borderRadius: 999,
-            fontSize: 13,
-            fontWeight: 700,
-            textDecoration: "none",
-            fontFamily: FONT_OUTFIT,
-          }}
+          href={MARKETING_WAITLIST_HREF}
+          style={{ ...marketingNavCtaStyle, fontFamily: FONT_OUTFIT }}
         >
-          Get From the Shelf
+          {MARKETING_WAITLIST_LABEL}
         </Link>
       </nav>
     </header>

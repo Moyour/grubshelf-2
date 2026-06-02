@@ -24,3 +24,6 @@ export const FONT_MONO =
   "var(--font-plex-mono), 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace";
 export const FONT_HAND =
   "var(--font-patrick-hand), 'Patrick Hand', cursive";
+
+/** Horizontal section padding that scales down on small screens. */
+export const SECTION_PAD_X = "clamp(24px, 5vw, 80px)";
